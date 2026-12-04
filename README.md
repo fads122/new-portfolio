@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Digital Museum — Developer Portfolio
 
-## Getting Started
-
-First, run the development server:
+A museum-style portfolio built with Next.js (App Router), TypeScript, Tailwind CSS 4,
+GSAP + ScrollTrigger and Lenis. The Selected Works room is a walkable **CSS 3D museum**
+(no WebGL): scrolling moves a virtual camera down a corridor of exhibition rooms.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit your content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Name, title, intro, about text, principles, contact, availability | `src/data/portfolio.ts` → `profile` |
+| Nav items, social links, skills, process stages, career timeline | `src/data/portfolio.ts` |
+| Projects (one exhibition room each) | `src/data/projects.ts` |
+| Portrait | put a file in `public/` and set `profile.portrait` (e.g. `"/portrait.jpg"`) |
+| Project screenshots | put files in `public/projects/` and set `image` on a project |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Anything in `[square brackets]` is a placeholder. Projects marked `placeholder: true`
+show a "Placeholder" tag until you replace them.
 
-## Learn More
+Each project's `exhibit` picks how its room is staged: `floating`, `framed`, `layered`
+or `cinematic` (a dark room — best for your featured piece). Without an `image`,
+a generated artwork is drawn from `artwork.motif` and `artwork.palette`.
 
-To learn more about Next.js, take a look at the following resources:
+## How it is built
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                 layout (fonts, smooth scroll, cursor, grain) and page
+  components/
+    layout/            Navbar, Footer, CustomCursor, SmoothScroll
+    sections/          Preloader, Entrance (hero), About, Expertise, Process, Experience, Contact
+    museum/            MuseumScene (3D camera timeline), MuseumCamera, MuseumCorridor,
+                       ExhibitionRoom, ExhibitionArtwork, ExhibitPlacard, MuseumNavigation,
+                       MuseumGallery (tablet/mobile/reduced-motion fallback), geometry
+    ui/                RevealText, Reveal, Parallax, ExhibitionLabel, ProgressIndicator
+  data/                portfolio.ts, projects.ts
+  lib/                 animations, scroll (Lenis bridge), intro signal, utils
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The 3D museum runs on desktop (≥1024px) with motion allowed. Tablet, mobile and
+  `prefers-reduced-motion` get a vertical gallery instead.
+- Geometry lives in `src/components/museum/geometry.ts`. `roomSpacing` must stay larger
+  than the camera distance + `eye` + the deepest exhibit, or the previous room will be
+  drawn over the view.
+- Elements the camera has passed (or that are far ahead) are hidden each frame
+  (`data-cull` attributes), which keeps the scene correct and GPU memory low.

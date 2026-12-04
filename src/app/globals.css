@@ -1,26 +1,322 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-ivory: #f2f0e9;
+  --color-ivory-deep: #e7e3d8;
+  --color-stone: #d8d2c3;
+  --color-ink: #171717;
+  --color-muted: #777777;
+  --color-charcoal: #111111;
+  --color-graphite: #1b1b1b;
+  --color-bronze: #9c6b3e;
+  --color-bronze-light: #c39466;
+
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.87, 0, 0.13, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ivory);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-bronze);
+    outline-offset: 4px;
+  }
+  html.scroll-locked,
+  html.scroll-locked body {
+    overflow: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* Reveal helpers: lines start hidden only once JS has taken over (html.js). */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.reveal-line > span {
+  display: inline-block;
+  will-change: transform;
+}
+html.js .reveal-line[data-reveal] > span {
+  transform: translateY(110%);
+}
+html.js [data-fade] {
+  opacity: 0;
+}
+
+/* Architectural grid lines */
+.arch-grid {
+  background-image: linear-gradient(to right, rgb(23 23 23 / 0.06) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+}
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(242 240 233 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 240 233 / 0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Film grain over everything */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -5%; /* just enough slack for the 3% jitter; larger means a 4x-viewport layer */
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+
+/* Animated underline for text links */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-museum);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+
+/* ───────────────────────── Custom cursor ───────────────────────── */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.cursor-dot,
+.cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor.is-visible .cursor-dot,
+.cursor.is-visible .cursor-ring {
+  opacity: 1;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-bronze);
+}
+.cursor-shape {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgb(156 107 62 / 0.6);
+  translate: -50% -50%;
+  transition:
+    width 0.5s var(--ease-museum),
+    height 0.5s var(--ease-museum),
+    background-color 0.4s,
+    border-color 0.4s;
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--color-ink);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--ease-museum);
+}
+.cursor[data-state="link"] .cursor-shape {
+  width: 56px;
+  height: 56px;
+  border-color: var(--color-bronze);
+}
+.cursor[data-state="view"] .cursor-shape {
+  width: 96px;
+  height: 96px;
+  background: var(--color-ivory);
+  border-color: transparent;
+}
+.cursor[data-state="view"] .cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+.cursor[data-state="view"] .cursor-dot {
+  opacity: 0;
+}
+
+/* ───────────────────────── Hero sculpture ───────────────────────── */
+.sculpture-arch {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 380px;
+  margin: -190px 0 0 -130px;
+  border: 1px solid rgb(23 23 23 / 0.35);
+  border-radius: 130px 130px 0 0;
+}
+.sculpture-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+/* ───────────────────────── Museum (CSS 3D) ───────────────────────── */
+.museum-stage {
+  perspective: 1000px;
+  perspective-origin: 50% 46%;
+  overflow: hidden;
+}
+.museum-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.museum-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  backface-visibility: hidden;
+}
+
+.museum-fog {
+  background:
+    radial-gradient(ellipse 14% 12% at 50% 46%, rgb(242 240 233 / 0.55), rgb(242 240 233 / 0) 100%);
+}
+
+/* Browser-window chrome used by exhibits */
+.browser {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fbfaf6;
+  border: 1px solid rgb(23 23 23 / 0.12);
+  box-shadow:
+    0 2px 0 rgb(255 255 255 / 0.6) inset,
+    0 40px 80px -30px rgb(23 23 23 / 0.45);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  height: 34px;
+  flex: none;
+  border-bottom: 1px solid rgb(23 23 23 / 0.08);
+  background: #f4f2ec;
+}
+.browser-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: rgb(23 23 23 / 0.16);
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+  html.js .reveal-line[data-reveal] > span {
+    transform: none;
+  }
+  html.js [data-fade] {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
