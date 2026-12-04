@@ -62,8 +62,8 @@ function WallPlaque({ project }: { project: Project }) {
       data-cull={-30} style={place(560, 300, -MUSEUM.width / 2 + 2, -40, 250, "rotateY(90deg)")}
       className={`museum-plane flex flex-col justify-between border p-10 ${
         project.exhibit === "cinematic"
-          ? "border-white/15 bg-[#191919] text-ivory"
-          : "border-ink/10 bg-[#f4f2ec] text-ink"
+          ? "border-white/15 bg-[#111a2e] text-paper"
+          : "border-ink/10 bg-[#f3f6fa] text-ink"
       }`}
     >
       <span className="font-mono text-[18px] uppercase tracking-[0.3em] opacity-60">
@@ -116,7 +116,7 @@ function Framed({ project }: { project: Project }) {
       <FloorShadow w={1700} h={200} x={180} z={-260} opacity={0.25} />
       {/* Solid partition; the glow and caption are separate small planes so the wall stays a plain colour layer. */}
       <div
-        data-cull={-300} style={{ ...place(2100, wallH, 180, MUSEUM.floorY - wallH / 2, -300), background: "#ebe7dc" }}
+        data-cull={-300} style={{ ...place(2100, wallH, 180, MUSEUM.floorY - wallH / 2, -300), background: "#e6ecf4" }}
         className="museum-plane"
       />
       <div
@@ -124,7 +124,7 @@ function Framed({ project }: { project: Project }) {
         className="museum-plane"
         data-cull={-300} style={{
           ...place(1300, 760, 130, -330, -298),
-          background: "radial-gradient(ellipse at center, rgb(255 250 240 / 0.9), transparent 68%)",
+          background: "radial-gradient(ellipse at center, rgb(255 255 255 / 0.9), transparent 68%)",
         }}
       />
       <div
@@ -138,9 +138,9 @@ function Framed({ project }: { project: Project }) {
       <div data-cull={-450} style={place(1220, 800, 130, -200, -280)}>
         <div
           data-anim="frame"
-          className="h-full w-full bg-[#1b1b1b] p-[22px] shadow-[0_24px_40px_-20px_rgb(0_0_0/0.5)]"
+          className="h-full w-full bg-[#0f172a] p-[22px] shadow-[0_24px_40px_-20px_rgb(0_0_0/0.5)]"
         >
-          <div className="h-full w-full bg-[#f6f4ee] p-[46px]">
+          <div className="h-full w-full bg-[#f8fafc] p-[46px]">
             <Surface project={project} className="h-full w-full" />
           </div>
         </div>
@@ -167,7 +167,7 @@ function Layered({ project }: { project: Project }) {
       <div data-cull={-290} style={place(380, 740, 860, 90, 200)}>
         <div
           data-anim="front"
-          className="h-full w-full rounded-[54px] bg-[#141414] p-[14px] shadow-[0_24px_40px_-20px_rgb(0_0_0/0.5)]"
+          className="h-full w-full rounded-[54px] bg-[#0f172a] p-[14px] shadow-[0_24px_40px_-20px_rgb(0_0_0/0.5)]"
         >
           <div className="h-full w-full overflow-hidden rounded-[42px]">
             <Surface project={project} className="h-full w-full" />
@@ -193,14 +193,14 @@ function Cinematic({ project }: { project: Project }) {
         className="museum-plane"
         data-cull={-760} style={{
           ...place(1800, 900, 120, -170, -760),
-          background: "radial-gradient(ellipse at center, rgb(195 148 102 / 0.22), transparent 62%)",
+          background: "radial-gradient(ellipse at center, rgb(54 87 255 / 0.22), transparent 62%)",
         }}
         data-anim="halo"
       />
       <div data-cull={-700} style={place(2100, 1060, 120, -190, -700)}>
         <div className="relative h-full w-full">
           <Surface project={project} className="h-full w-full" />
-          <div data-anim="cover" className="pointer-events-none absolute inset-0 bg-[#0b0b0b]" />
+          <div data-anim="cover" className="pointer-events-none absolute inset-0 bg-[#0a0f1c]" />
         </div>
       </div>
       {[-520, 760].map((x) => (
@@ -210,7 +210,7 @@ function Cinematic({ project }: { project: Project }) {
           className="museum-plane"
           data-cull={-560} style={{
             ...place(620, 1100, x, -160, -560),
-            background: "linear-gradient(to bottom, rgb(255 244 226 / 0.22), rgb(255 244 226 / 0))",
+            background: "linear-gradient(to bottom, rgb(214 224 255 / 0.22), rgb(214 224 255 / 0))",
             clipPath: "polygon(45% 0, 55% 0, 100% 100%, 0 100%)",
           }}
         />
@@ -219,7 +219,7 @@ function Cinematic({ project }: { project: Project }) {
         className="museum-plane"
         data-cull={-730} style={{
           ...place(1600, 460, 120, MUSEUM.floorY - 1, -380, "rotateX(90deg)"),
-          background: "radial-gradient(ellipse at center, rgb(255 238 214 / 0.16), transparent 65%)",
+          background: "radial-gradient(ellipse at center, rgb(200 214 255 / 0.16), transparent 65%)",
         }}
         data-anim="pool"
       />

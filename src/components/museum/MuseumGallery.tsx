@@ -67,12 +67,12 @@ export default function MuseumGallery({ projects }: { projects: Project[] }) {
   }, []);
 
   return (
-    <div ref={ref} className="bg-ivory px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
+    <div ref={ref} className="bg-paper px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
       <ExhibitionLabel room="Room 04" title="The main exhibition" />
-      <h2 id="works-title" data-fade className="font-display mt-8 text-[clamp(3.5rem,15vw,8rem)] uppercase">
+      <h2 id="works-title" data-fade className="font-display mt-8 text-[clamp(3.5rem,15vw,8rem)]">
         Selected
         <br />
-        <em className="italic">works.</em>
+        <em className="text-gradient">works.</em>
       </h2>
       <p data-fade className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-ink/70">
         A collection of ideas transformed into digital experiences.
@@ -88,7 +88,7 @@ export default function MuseumGallery({ projects }: { projects: Project[] }) {
               data-nav-theme={dark ? "dark" : undefined}
               className={cn(
                 "relative [perspective:1200px]",
-                dark && "-mx-5 bg-charcoal px-5 py-20 md:-mx-10 md:px-10 md:py-28",
+                dark && "-mx-5 bg-night px-5 py-20 md:-mx-10 md:px-10 md:py-28",
               )}
             >
               <span
@@ -110,7 +110,7 @@ export default function MuseumGallery({ projects }: { projects: Project[] }) {
                   p.exhibit === "layered" && "md:mr-[12%]",
                 )}
               >
-                <div className={cn(p.exhibit === "framed" && "bg-ivory p-4 md:p-8")}>
+                <div className={cn(p.exhibit === "framed" && "bg-paper p-4 md:p-8")}>
                   <div className="relative aspect-[16/11] overflow-hidden md:aspect-[16/10]">
                     <div data-art className="absolute inset-0">
                       <ExhibitionArtwork
@@ -123,7 +123,7 @@ export default function MuseumGallery({ projects }: { projects: Project[] }) {
                   </div>
                 </div>
                 {p.exhibit === "layered" && (
-                  <div className="absolute -bottom-10 -right-2 hidden w-[24%] rounded-[28px] bg-[#141414] p-2 shadow-2xl md:block md:-right-[14%]">
+                  <div className="absolute -bottom-10 -right-2 hidden w-[24%] rounded-[28px] bg-[#0f172a] p-2 shadow-2xl md:block md:-right-[14%]">
                     <div className="aspect-[9/19] overflow-hidden rounded-[20px]">
                       <ExhibitionArtwork project={p} className="h-full w-full" sizes="25vw" />
                     </div>
@@ -135,7 +135,7 @@ export default function MuseumGallery({ projects }: { projects: Project[] }) {
                 data-info
                 className={cn(
                   "relative mt-8 md:mt-12 md:grid md:grid-cols-12",
-                  dark && "[&_article]:bg-ivory [&_article]:p-6",
+                  dark && "[&_article]:bg-paper [&_article]:p-6",
                 )}
               >
                 <ExhibitPlacard

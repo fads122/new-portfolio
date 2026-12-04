@@ -49,7 +49,7 @@ export default function ExhibitPlacard({ project, total, className, inline }: Pr
         <PlacardLink href={project.liveUrl} label="Visit exhibit" />
         <PlacardLink href={project.githubUrl} label="Source code" />
         {project.placeholder && (
-          <span className="label-mono ml-auto text-bronze">Placeholder</span>
+          <span className="label-mono ml-auto text-accent">Placeholder</span>
         )}
       </div>
     </article>

@@ -51,7 +51,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "GSAP"],
     githubUrl: "https://github.com/fads122/kodigrow_remake",
     exhibit: "floating",
-    artwork: { motif: "grid", palette: ["#E9E4D8", "#171717", "#9C6B3E"], headline: "KodiGrow" },
+    artwork: { motif: "grid", palette: ["#E8EDF5", "#0F172A", "#3657FF"], headline: "KodiGrow" },
   },
   {
     id: "quantify",
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Supabase", "Zod", "Recharts"],
     githubUrl: "https://github.com/fads122/ims",
     exhibit: "framed",
-    artwork: { motif: "type", palette: ["#171717", "#F2F0E9", "#B4865A"], headline: "Quantify" },
+    artwork: { motif: "type", palette: ["#0F172A", "#F5F7FA", "#5EEAD4"], headline: "Quantify" },
   },
   {
     id: "uno-no-mercy",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     liveUrl: "https://uno-no-mercy-93ul.vercel.app",
     githubUrl: "https://github.com/fads122/uno-no-mercy",
     exhibit: "layered",
-    artwork: { motif: "waves", palette: ["#DCD6C8", "#1E2A3A", "#C0392B"], headline: "No Mercy" },
+    artwork: { motif: "waves", palette: ["#E2E8F0", "#1E293B", "#E11D48"], headline: "No Mercy" },
   },
   {
     id: "digital-notarization",
@@ -90,6 +90,6 @@ export const projects: Project[] = [
       "A secure digital notarization system accredited by the Supreme Court, built as part of the Quanby team. I engineered real-time messaging and WebRTC video conferencing for remote notarization, alongside blockchain document integrity, KYC verification and secure digital signing.",
     tech: ["WebRTC", "Blockchain", "KYC verification", "Digital signing"],
     exhibit: "cinematic",
-    artwork: { motif: "orbit", palette: ["#0E0E0E", "#F2F0E9", "#B4865A"], headline: "Notarize" },
+    artwork: { motif: "orbit", palette: ["#0A0F1C", "#F5F7FA", "#8EA2FF"], headline: "Notarize" },
   },
 ];

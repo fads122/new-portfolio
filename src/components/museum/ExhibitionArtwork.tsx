@@ -113,7 +113,7 @@ function TypeMotif({ headline, accent, number }: MotifProps) {
   return (
     <>
       <MetaRow number={number} label="Typography" />
-      <div className="absolute inset-x-0 top-[12cqw] flex flex-col items-center gap-[0.5cqw] font-display uppercase leading-[0.82]">
+      <div className="absolute inset-x-0 top-[12cqw] flex flex-col items-center gap-[0.5cqw] font-display leading-[0.82]">
         {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
@@ -183,7 +183,7 @@ function OrbitMotif({ headline, accent, number }: MotifProps) {
         <div
           className="absolute left-1/2 top-1/2 aspect-square w-[12cqw] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
-            background: `radial-gradient(circle at 35% 30%, #fff8ee 0%, ${accent} 38%, #2a1c10 100%)`,
+            background: `radial-gradient(circle at 35% 30%, #ffffff 0%, ${accent} 38%, #0b1450 100%)`,
             boxShadow: `0 0 12cqw ${accent}55`,
           }}
         />
@@ -192,7 +192,7 @@ function OrbitMotif({ headline, accent, number }: MotifProps) {
           style={{ background: accent, left: "18cqw", top: "-14cqw" }}
         />
       </div>
-      <p className="absolute bottom-[5cqw] left-[4cqw] font-display text-[14cqw] italic leading-[0.8]">
+      <p className="absolute bottom-[5cqw] left-[4cqw] font-display text-[14cqw] leading-[0.8]">
         {headline}
       </p>
       <p className="absolute bottom-[6cqw] right-[4cqw] font-mono text-[1.2cqw] uppercase tracking-[0.2em] opacity-60">

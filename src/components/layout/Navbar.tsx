@@ -26,7 +26,7 @@ export default function Navbar() {
   }, []);
 
   // Colour theme: dark sections (data-nav-theme="dark") under the top band flip
-  // the bar to ivory. Cheaper than mix-blend-mode, which re-composites every frame.
+  // the bar to paper. Cheaper than mix-blend-mode, which re-composites every frame.
   const [onDark, setOnDark] = useState(false);
   const override = useSyncExternalStore(subscribeNavOverride, getNavOverride, () => null);
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function Navbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-          light ? "text-ivory" : "text-ink",
+          light ? "text-paper" : "text-ink",
         )}
       >
         <nav
@@ -141,13 +141,13 @@ export default function Navbar() {
         aria-modal="true"
         aria-label="Navigation"
         className={cn(
-          "fixed inset-0 z-[60] flex flex-col bg-charcoal text-ivory transition-[clip-path] duration-700 ease-[var(--ease-curtain)] lg:hidden",
+          "fixed inset-0 z-[60] flex flex-col bg-paper text-ink transition-[clip-path] duration-700 ease-[var(--ease-curtain)] lg:hidden",
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]",
         )}
         inert={!open}
       >
         <div className="flex items-center justify-between px-5 py-5 md:px-10 md:py-7">
-          <span className="label-mono text-ivory/60">Floor plan</span>
+          <span className="label-mono text-ink/60">Floor plan</span>
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -158,7 +158,7 @@ export default function Navbar() {
         </div>
         <ul className="flex flex-1 flex-col justify-center gap-1 px-5 md:px-10">
           {navItems.map((item, i) => (
-            <li key={item.id} className="border-b border-ivory/10">
+            <li key={item.id} className="border-b border-ink/10">
               <a
                 href={`#${item.id}`}
                 onClick={(e) => go(e, item.id)}
@@ -166,18 +166,18 @@ export default function Navbar() {
               >
                 <span
                   className={cn(
-                    "font-display text-[clamp(2.75rem,11vw,5rem)] uppercase transition-colors",
-                    active === item.id ? "text-bronze-light italic" : "text-ivory",
+                    "font-display text-[clamp(2.75rem,11vw,5rem)] transition-colors",
+                    active === item.id ? "text-accent" : "text-ink",
                   )}
                 >
                   {item.label}
                 </span>
-                <span className="label-mono text-ivory/40">Room {pad(i + 1)}</span>
+                <span className="label-mono text-ink/40">Room {pad(i + 1)}</span>
               </a>
             </li>
           ))}
         </ul>
-        <div className="label-mono flex justify-between px-5 pb-8 text-ivory/50 md:px-10">
+        <div className="label-mono flex justify-between px-5 pb-8 text-ink/50 md:px-10">
           <span>{profile.name}</span>
           <span>{profile.location}</span>
         </div>

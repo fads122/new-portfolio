@@ -9,6 +9,8 @@ export function registerGsap() {
     gsap.registerPlugin(ScrollTrigger);
     gsap.defaults({ ease: "power3.out", duration: 1 });
     registered = true;
+    // Dev-only handle for inspecting timelines from the console.
+    if (process.env.NODE_ENV !== "production") Object.assign(window, { __gsap: gsap });
   }
   return { gsap, ScrollTrigger };
 }

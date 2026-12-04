@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { processStages, type ProcessStage } from "@/data/portfolio";
 import { MEDIA, registerGsap } from "@/lib/animations";
+import GlowField from "@/components/ui/GlowField";
 import ExhibitionLabel from "@/components/ui/ExhibitionLabel";
 import Reveal from "@/components/ui/Reveal";
 import RevealText from "@/components/ui/RevealText";
@@ -66,27 +67,32 @@ export default function Process() {
     <section
       id="process"
       aria-labelledby="process-title"
-      data-nav-theme="dark"
-      className="relative overflow-hidden bg-charcoal px-5 py-28 text-ivory md:px-10 md:py-40"
+      className="relative overflow-hidden bg-paper-deep px-5 py-28 text-ink md:px-10 md:py-40"
     >
-      <div aria-hidden className="arch-grid-dark pointer-events-none absolute inset-0" />
+      <div aria-hidden className="blueprint-grid pointer-events-none absolute inset-0" />
+      <GlowField
+        glows={[
+          { tone: "violet", x: "90%", y: "20%", size: "42rem", opacity: 0.14 },
+          { tone: "cyan", x: "50%", y: "100%", size: "50rem", opacity: 0.12 },
+        ]}
+      />
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-[20%] top-0 h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgb(195_148_102/0.12),transparent_60%)]"
+        className="pointer-events-none absolute -left-[20%] top-0 h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgb(54_87_255/0.12),transparent_60%)]"
       />
 
       <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-8">
-          <ExhibitionLabel room="Room 05" title="Behind the creation" tone="dark" />
+          <ExhibitionLabel room="Room 05" title="Behind the creation" />
           <RevealText
             id="process-title"
             lines={["From thought", "_to execution._"]}
             lineClassNames={["", "pl-[6vw]"]}
-            className="font-display mt-8 text-[clamp(3rem,8.5vw,8rem)] uppercase"
+            className="font-display mt-8 text-[clamp(2.75rem,7.5vw,7.5rem)]"
           />
         </Reveal>
         <Reveal className="flex items-end lg:col-span-3 lg:col-start-10">
-          <p data-fade className="label-mono leading-loose text-ivory/50">
+          <p data-fade className="label-mono leading-loose text-ink/50">
             Drawing Nº 05-A
             <br />
             Method · Five phases
@@ -104,15 +110,15 @@ export default function Process() {
         <span
           data-line="h"
           aria-hidden
-          className="absolute left-0 right-0 top-8 hidden h-px origin-left bg-bronze-light/70 lg:block"
+          className="absolute left-0 right-0 top-8 hidden h-px origin-left bg-accent/70 lg:block"
         />
-        <span aria-hidden className="absolute left-0 right-0 top-8 hidden h-px bg-ivory/10 lg:block" />
+        <span aria-hidden className="absolute left-0 right-0 top-8 hidden h-px bg-ink/10 lg:block" />
         <span
           data-line="v"
           aria-hidden
-          className="absolute bottom-0 left-[5.5px] top-0 w-px origin-top bg-bronze-light/70 lg:hidden"
+          className="absolute bottom-0 left-[5.5px] top-0 w-px origin-top bg-accent/70 lg:hidden"
         />
-        <span aria-hidden className="absolute bottom-0 left-[5.5px] top-0 w-px bg-ivory/10 lg:hidden" />
+        <span aria-hidden className="absolute bottom-0 left-[5.5px] top-0 w-px bg-ink/10 lg:hidden" />
 
         {processStages.map((stage) => (
           <Stage key={stage.number} stage={stage} />
@@ -128,23 +134,23 @@ function Stage({ stage }: { stage: ProcessStage }) {
       {/* Node */}
       <span
         aria-hidden
-        className="absolute -left-10 top-1 h-3 w-3 rounded-full border border-bronze-light bg-charcoal lg:left-0 lg:top-[-2.375rem]"
+        className="absolute -left-10 top-1 h-3 w-3 rounded-full border border-accent bg-paper-deep lg:left-0 lg:top-[-2.375rem]"
         style={{
-          background: "color-mix(in srgb, var(--color-bronze-light) calc(var(--lit) * 100%), var(--color-charcoal))",
-          boxShadow: "0 0 calc(var(--lit) * 24px) rgb(195 148 102 / 0.6)",
+          background: "color-mix(in srgb, var(--color-accent) calc(var(--lit) * 100%), var(--color-paper-deep))",
+          boxShadow: "0 0 calc(var(--lit) * 24px) rgb(54 87 255 / 0.45)",
         }}
       />
       <div className="lg:pr-6">
-        <p data-stage-in className="label-mono text-bronze-light">
+        <p data-stage-in className="label-mono text-accent">
           Phase {stage.number}
         </p>
         <div data-stage-in className="mt-6 lg:mt-8">
           <Glyph kind={stage.glyph} />
         </div>
-        <h3 data-stage-in className="font-display mt-6 text-5xl uppercase md:text-6xl lg:text-[3.4vw]">
+        <h3 data-stage-in className="font-display mt-6 text-4xl md:text-5xl lg:text-[2.6vw]">
           {stage.title}
         </h3>
-        <p data-stage-in className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-ivory/60">
+        <p data-stage-in className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-ink/60">
           {stage.description}
         </p>
       </div>
@@ -163,7 +169,7 @@ function Glyph({ kind }: { kind: ProcessStage["glyph"] }) {
     vectorEffect: "non-scaling-stroke" as const,
   };
   return (
-    <svg data-glyph viewBox="0 0 64 64" className="h-14 w-14 text-ivory/80" aria-hidden>
+    <svg data-glyph viewBox="0 0 64 64" className="h-14 w-14 text-ink/80" aria-hidden>
       {kind === "discover" && (
         <>
           <circle cx="28" cy="28" r="16" {...common} />

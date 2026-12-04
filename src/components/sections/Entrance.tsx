@@ -7,6 +7,7 @@ import { EASE, MEDIA, registerGsap } from "@/lib/animations";
 import { onIntroDone } from "@/lib/intro";
 import { scrollToTarget } from "@/lib/scroll";
 import RevealText from "@/components/ui/RevealText";
+import GlowField from "@/components/ui/GlowField";
 import HeroSculpture from "./HeroSculpture";
 
 /** Room 01 — the entrance hall. */
@@ -32,7 +33,7 @@ export default function Entrance() {
       offIntro = onIntroDone(() => {
         gsap.to(fades, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08, delay: 0.5, ease: EASE.soft });
         gsap.to(sculptureWrap.current, { autoAlpha: 1, scale: 1, duration: 2.2, delay: 0.2, ease: EASE.reveal, clearProps: "opacity,visibility" });
-        gsap.fromTo(rig.current, { rotationY: -70 }, { rotationY: -28, duration: 2.6, delay: 0.2, ease: EASE.reveal });
+        gsap.fromTo(rig.current, { rotationY: -50 }, { rotationY: -16, duration: 2.6, delay: 0.2, ease: EASE.reveal });
       });
 
       // Idle drift of the orb.
@@ -52,8 +53,8 @@ export default function Entrance() {
         const onMove = (e: PointerEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
-          ry(-28 + nx * 22);
-          rx(-10 - ny * 12);
+          ry(-16 + nx * 18);
+          rx(-6 - ny * 10);
           tx(nx * -14);
         };
         window.addEventListener("pointermove", onMove, { passive: true });
@@ -72,12 +73,15 @@ export default function Entrance() {
       id="home"
       ref={section}
       aria-label="Entrance"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ivory px-5 pb-8 pt-28 md:px-10 md:pb-10 md:pt-32"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-paper px-5 pb-8 pt-28 md:px-10 md:pb-10 md:pt-32"
     >
       <div aria-hidden className="arch-grid pointer-events-none absolute inset-0" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-[10%] top-[10%] h-[80vh] w-[70vw] rounded-full bg-[radial-gradient(circle,rgb(255_252_244/0.9),transparent_65%)]"
+      <GlowField
+        glows={[
+          { tone: "accent", x: "78%", y: "38%", size: "52rem", opacity: 0.2 },
+          { tone: "violet", x: "96%", y: "78%", size: "40rem", opacity: 0.16 },
+          { tone: "cyan", x: "58%", y: "92%", size: "34rem", opacity: 0.12 },
+        ]}
       />
 
       {/* Exhibition metadata */}
@@ -93,12 +97,12 @@ export default function Entrance() {
       <div
         ref={sculptureWrap}
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[6%] h-[48vh] translate-x-[22%] opacity-35 [perspective:1400px] md:translate-x-0 md:left-auto md:right-[-9%] md:top-[12%] md:h-[78vh] md:w-[58vw] md:opacity-100"
+        className="pointer-events-none absolute inset-x-0 top-[6%] h-[48vh] translate-x-[22%] opacity-35 [perspective:1400px] md:translate-x-0 md:left-auto md:right-[-1%] md:top-[12%] md:h-[78vh] md:w-[58vw] md:opacity-100"
       >
         <div
           ref={rig}
-          className="absolute inset-0 origin-center scale-[0.7] preserve-3d md:scale-90 xl:scale-100"
-          style={{ transform: "rotateX(-10deg) rotateY(-28deg)" }}
+          className="absolute inset-0 origin-center scale-[0.7] preserve-3d md:scale-[0.82] xl:scale-[0.92]"
+          style={{ transform: "rotateX(-6deg) rotateY(-16deg)" }}
         >
           <HeroSculpture />
         </div>
@@ -113,7 +117,7 @@ export default function Entrance() {
           stagger={0.12}
           lines={[profile.hero.headline[0], `_${profile.hero.headline[1]}_`, profile.hero.headline[2]]}
           lineClassNames={["", "pl-[8vw] md:pl-[14vw]", ""]}
-          className="font-display text-[clamp(3.6rem,13.5vw,13.5rem)] uppercase"
+          className="font-display text-[clamp(3rem,10.5vw,10.5rem)]"
         />
       </div>
 

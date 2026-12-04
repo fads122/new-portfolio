@@ -44,21 +44,21 @@ export default function MuseumCorridor({ projects }: { projects: Project[] }) {
 
 const PALETTE = {
   light: {
-    floor: "#d6cfbf",
-    wall: "#e8e4d9",
-    ceiling: "#efece4",
-    floorLine: "rgb(23 23 23 / 0.07)",
+    floor: "#d8dee8",
+    wall: "#e9eef5",
+    ceiling: "#f2f5f9",
+    floorLine: "rgb(15 23 42 / 0.07)",
     floorSheen: "rgb(255 255 255 / 0.18)",
-    wallLine: "rgb(23 23 23 / 0.06)",
-    baseboard: "rgb(23 23 23 / 0.1)",
+    wallLine: "rgb(15 23 42 / 0.06)",
+    baseboard: "rgb(15 23 42 / 0.1)",
     lightStrip: "rgb(255 255 255 / 0.95)",
   },
   dark: {
-    floor: "#151515",
-    wall: "#121212",
-    ceiling: "#0d0d0d",
+    floor: "#0e1527",
+    wall: "#0c1222",
+    ceiling: "#0a0f1c",
     floorLine: "rgb(255 255 255 / 0.04)",
-    floorSheen: "rgb(195 148 102 / 0.06)",
+    floorSheen: "rgb(54 87 255 / 0.08)",
     wallLine: "rgb(255 255 255 / 0.035)",
     baseboard: "rgb(255 255 255 / 0.05)",
     lightStrip: "rgb(255 255 255 / 0.05)",
@@ -171,21 +171,21 @@ function EntranceWall() {
 
   return (
     <div className="museum-node" style={{ left: 0, top: 0 }} data-cull-abs={entranceZ - 80}>
-      <div className="museum-plane bg-ivory-deep" style={block(side, WALL_HEIGHT, -W / 2, ceilingY)}>
+      <div className="museum-plane bg-paper-deep" style={block(side, WALL_HEIGHT, -W / 2, ceilingY)}>
         <div className="absolute right-16 top-[52%] text-right font-mono text-[22px] uppercase tracking-[0.3em] text-ink/40">
           Wing A
           <br />
           Permanent collection
         </div>
       </div>
-      <div className="museum-plane bg-ivory-deep" style={block(side, WALL_HEIGHT, doorWidth / 2, ceilingY)}>
+      <div className="museum-plane bg-paper-deep" style={block(side, WALL_HEIGHT, doorWidth / 2, ceilingY)}>
         <div className="absolute left-16 top-[52%] font-mono text-[22px] uppercase tracking-[0.3em] text-ink/40">
           Rooms 01 — ∞
           <br />
           Please walk through
         </div>
       </div>
-      <div className="museum-plane bg-ivory-deep" style={block(doorWidth, lintel, -doorWidth / 2, ceilingY)}>
+      <div className="museum-plane bg-paper-deep" style={block(doorWidth, lintel, -doorWidth / 2, ceilingY)}>
         <div className="absolute inset-x-0 bottom-14 text-center font-mono text-[26px] uppercase tracking-[0.5em] text-ink/50">
           The main exhibition
         </div>
@@ -211,7 +211,7 @@ function EndWall({ z }: { z: number }) {
     <div className="museum-node" style={{ left: 0, top: 0 }}>
       {/* Solid wall, with the lettering on its own smaller plane just in front. */}
       <div
-        className="museum-plane bg-ivory-deep"
+        className="museum-plane bg-paper-deep"
         style={{
           width: W,
           height: WALL_HEIGHT,
@@ -232,7 +232,7 @@ function EndWall({ z }: { z: number }) {
           End of the main exhibition
         </p>
         <p className="mt-8 font-display text-[200px] leading-[0.85] tracking-[-0.02em]">
-          Continue <em className="italic text-bronze">onward</em>
+          Continue <em className="text-gradient">onward</em>
         </p>
         <div className="mt-12 h-[180px] w-px bg-ink/30" />
       </div>

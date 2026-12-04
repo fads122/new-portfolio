@@ -20,12 +20,12 @@ type Props = {
   stagger?: number;
 };
 
-/** Wrap words in _underscores_ to set them in italic. */
+/** Wrap words in _underscores_ to set them in the brand gradient. */
 function renderLine(line: string): ReactNode {
   const parts = line.split(/(_[^_]+_)/g).filter(Boolean);
   return parts.map((part, i) =>
     part.startsWith("_") && part.endsWith("_") ? (
-      <em key={i} className="italic">
+      <em key={i} className="text-gradient">
         {part.slice(1, -1)}
       </em>
     ) : (

@@ -111,7 +111,7 @@ function Museum3D({ projects }: { projects: Project[] }) {
         const room = world.querySelector<HTMLElement>(`[data-room="${i}"]`);
         if (room) animateRoom(tl, room, project.exhibit, t + TRAVEL * 0.3, TRAVEL * 0.75);
 
-        // The dark room switches off the ivory haze.
+        // The dark room switches off the paper haze.
         if (project.exhibit === "cinematic") {
           tl.to(fogRef.current, { autoAlpha: 0, duration: TRAVEL * 0.5 }, t + TRAVEL * 0.4);
           if (i < n - 1) tl.to(fogRef.current, { autoAlpha: 1, duration: TRAVEL * 0.5 }, arrive + HOLD + TRAVEL * 0.4);
@@ -236,7 +236,7 @@ function Museum3D({ projects }: { projects: Project[] }) {
 
   const n = projects.length;
 
-  // The page navbar sits over the scene too: give it ivory text in the dark room.
+  // The page navbar sits over the scene too: give it paper text in the dark room.
   useEffect(() => {
     // Only while the museum is pinned: the timeline keeps its end state after you scroll past.
     setNavOverride(inDarkRoom && onScreen ? "dark" : null);
@@ -244,8 +244,8 @@ function Museum3D({ projects }: { projects: Project[] }) {
   useEffect(() => () => setNavOverride(null), []);
 
   return (
-    <div ref={sectionRef} style={{ height: `${n * 135 + 170}vh` }} className="relative bg-ivory">
-      <div ref={stageRef} className="museum-stage sticky top-0 h-svh w-full bg-ivory">
+    <div ref={sectionRef} style={{ height: `${n * 135 + 170}vh` }} className="relative bg-paper">
+      <div ref={stageRef} className="museum-stage sticky top-0 h-svh w-full bg-paper">
         {/* 3D world (decorative: the information lives in the placards) */}
         <div aria-hidden className="absolute inset-0 preserve-3d">
           <MuseumCamera swayRef={swayRef} yawRef={yawRef} worldRef={worldRef}>
@@ -266,7 +266,7 @@ function Museum3D({ projects }: { projects: Project[] }) {
         <div
           className={cn(
             "pointer-events-none absolute inset-0 transition-colors duration-700",
-            inDarkRoom ? "text-ivory" : "text-ink",
+            inDarkRoom ? "text-paper" : "text-ink",
           )}
         >
           <div className="absolute inset-x-10 top-28 flex items-start justify-between">
@@ -287,10 +287,10 @@ function Museum3D({ projects }: { projects: Project[] }) {
         </div>
 
         <div ref={introRef} className="pointer-events-none absolute inset-x-10 top-[22%]">
-          <h2 id="works-title" className="font-display text-[clamp(4rem,10vw,10rem)] uppercase">
+          <h2 id="works-title" className="font-display text-[clamp(3.5rem,8vw,8rem)]">
             Selected
             <br />
-            <em className="italic">works.</em>
+            <em className="text-gradient">works.</em>
           </h2>
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-ink/70">
             A collection of ideas transformed into digital experiences.
@@ -307,7 +307,7 @@ function Museum3D({ projects }: { projects: Project[] }) {
             ref={(el) => {
               placardRefs.current[i] = el;
             }}
-            className="invisible absolute bottom-8 left-10 w-[min(30rem,38vw)] border border-ink/10 bg-ivory/95 p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]"
+            className="invisible absolute bottom-8 left-10 w-[min(30rem,38vw)] border border-ink/10 bg-paper/95 p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]"
           >
             <ExhibitPlacard project={p} total={n} />
           </div>
@@ -320,7 +320,7 @@ function Museum3D({ projects }: { projects: Project[] }) {
           <button
             type="button"
             onClick={() => scrollToTarget("#process")}
-            className="label-mono border border-ink/20 bg-ivory px-5 py-3 text-ink transition-colors hover:bg-ink hover:text-ivory"
+            className="label-mono border border-ink/20 bg-paper px-5 py-3 text-ink transition-colors hover:bg-ink hover:text-paper"
           >
             Continue to the process →
           </button>

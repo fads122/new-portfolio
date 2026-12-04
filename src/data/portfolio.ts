@@ -34,6 +34,8 @@ export type TimelineEntry = {
 
 export const profile = {
   name: "Christian Montesor",
+  /** Full legal name, decoded letter by letter in the loading sequence. */
+  fullName: "Christian Lotino Montesor",
   /** Shown in the preloader and footer. Keep it short. */
   shortName: "Chan Montesor",
   title: "Full Stack Software Engineer",

@@ -8,10 +8,10 @@ export default function BackToTop() {
     <button
       type="button"
       onClick={() => scrollToTarget(0, { duration: 2.2 })}
-      className="label-mono group flex items-center gap-3 self-start text-ivory/80 transition-colors hover:text-ivory md:self-auto"
+      className="label-mono group flex items-center gap-3 self-start text-paper/80 transition-colors hover:text-paper md:self-auto"
     >
       Return to entrance
-      <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-ivory/30 transition-colors duration-500 group-hover:border-ivory">
+      <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-paper/30 transition-colors duration-500 group-hover:border-paper">
         <ArrowUp
           size={15}
           strokeWidth={1.25}
