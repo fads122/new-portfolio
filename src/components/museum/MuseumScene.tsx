@@ -147,9 +147,10 @@ function Museum3D({ projects }: { projects: Project[] }) {
 
       // Culling keeps the scene cheap and correct:
       //  - behind: CSS 3D draws planes behind the viewer mirrored and huge
-      //  - far: distant rooms are tiny but still cost full-size GPU textures
+      //  - far: distant rooms are tiny but still cost full-size GPU layers
+      // display:none drops them from the compositor; visibility:hidden does not.
       const EYE = MUSEUM.eye;
-      const FAR = 1.7 * MUSEUM.roomSpacing;
+      const FAR = 1.15 * MUSEUM.roomSpacing;
       const cullables = Array.from(world.querySelectorAll<HTMLElement>("[data-cull], [data-cull-abs]")).map((el) => {
         const abs = el.dataset.cullAbs;
         const room = el.closest<HTMLElement>("[data-room]");
@@ -166,32 +167,37 @@ function Museum3D({ projects }: { projects: Project[] }) {
           const hide = c.z - camZ > EYE - 60 || camZ - c.near > FAR;
           if (hide !== c.hidden) {
             c.hidden = hide;
-            c.el.style.visibility = hide ? "hidden" : "";
+            c.el.style.display = hide ? "none" : "";
           }
         }
       };
       cull();
 
+      let ticking = false;
       tl.eventCallback("onUpdate", () => {
-        cull();
-        const time = tl.time();
-        if (barRef.current) barRef.current.style.transform = `scaleX(${tl.progress()})`;
-        let next = -1;
-        for (let i = 0; i < arrivals.length; i++) if (time >= arrivals[i] - TRAVEL * 0.5) next = i;
-        if (time > arrivals[arrivals.length - 1] + HOLD + TRAVEL * 0.5) next = -1;
-        // Dark surroundings: a dark room, or past a dark last room on the way to the end wall.
-        const lastDark = projects[n - 1].exhibit === "cinematic";
-        const dark =
-          (next >= 0 && projects[next].exhibit === "cinematic") ||
-          (lastDark && time > arrivals[n - 1]);
-        if (dark !== darkRef.current) {
-          darkRef.current = dark;
-          setInDarkRoom(dark);
-        }
-        if (next !== activeRef.current) {
-          activeRef.current = next;
-          setActive(next);
-        }
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          cull();
+          const time = tl.time();
+          if (barRef.current) barRef.current.style.transform = `scaleX(${tl.progress()})`;
+          let next = -1;
+          for (let i = 0; i < arrivals.length; i++) if (time >= arrivals[i] - TRAVEL * 0.5) next = i;
+          if (time > arrivals[arrivals.length - 1] + HOLD + TRAVEL * 0.5) next = -1;
+          const lastDark = projects[n - 1].exhibit === "cinematic";
+          const dark =
+            (next >= 0 && projects[next].exhibit === "cinematic") ||
+            (lastDark && time > arrivals[n - 1]);
+          if (dark !== darkRef.current) {
+            darkRef.current = dark;
+            setInDarkRoom(dark);
+          }
+          if (next !== activeRef.current) {
+            activeRef.current = next;
+            setActive(next);
+          }
+        });
       });
 
       triggerRef.current = ScrollTrigger.create({
@@ -204,12 +210,22 @@ function Museum3D({ projects }: { projects: Project[] }) {
         onToggle: (self) => setOnScreen(self.isActive),
       });
 
-      // Subtle look-around with the mouse.
+      // Look-around only while pinned and idle — stacking sway on scroll recomposites the whole tree.
       const rx = gsap.quickTo(sway, "rotationX", { duration: 1.2, ease: "power3" });
       const ry = gsap.quickTo(sway, "rotationY", { duration: 1.2, ease: "power3" });
+      let swayRaf = 0;
+      let pendingX = 0;
+      let pendingY = 0;
+      const flushSway = () => {
+        swayRaf = 0;
+        if (!triggerRef.current?.isActive) return;
+        ry(pendingX);
+        rx(pendingY);
+      };
       const onMove = (e: PointerEvent) => {
-        ry((e.clientX / window.innerWidth - 0.5) * 4);
-        rx(-(e.clientY / window.innerHeight - 0.5) * 2.5);
+        pendingX = (e.clientX / window.innerWidth - 0.5) * 3;
+        pendingY = -(e.clientY / window.innerHeight - 0.5) * 2;
+        if (!swayRaf) swayRaf = requestAnimationFrame(flushSway);
       };
       window.addEventListener("pointermove", onMove, { passive: true });
 
@@ -218,6 +234,7 @@ function Museum3D({ projects }: { projects: Project[] }) {
       return () => {
         window.removeEventListener("resize", fit);
         window.removeEventListener("pointermove", onMove);
+        if (swayRaf) cancelAnimationFrame(swayRaf);
       };
     }, stage);
 
@@ -257,10 +274,6 @@ function Museum3D({ projects }: { projects: Project[] }) {
         </div>
 
         <div ref={fogRef} aria-hidden className="museum-fog pointer-events-none absolute inset-0" />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgb(0_0_0/0.18))]"
-        />
 
         {/* HUD */}
         <div

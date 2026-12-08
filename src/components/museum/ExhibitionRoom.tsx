@@ -48,8 +48,9 @@ function Surface({ project, chrome, className }: { project: Project; chrome?: bo
 function FloorNumeral({ number, dark }: { number: string; dark: boolean }) {
   return (
     <div
-      data-cull={440} style={place(900, 520, -620, MUSEUM.floorY - 2, 700, "rotateX(90deg)")}
-      className={`museum-plane font-display text-[520px] leading-none ${dark ? "text-white/[0.06]" : "text-ink/[0.07]"}`}
+      data-cull={440}
+      style={place(420, 220, -520, MUSEUM.floorY - 2, 700, "rotateX(90deg)")}
+      className={`museum-plane font-display text-[200px] leading-none ${dark ? "text-white/[0.08]" : "text-ink/[0.1]"}`}
     >
       {number}
     </div>
@@ -77,13 +78,15 @@ function WallPlaque({ project }: { project: Project }) {
   );
 }
 
-function FloorShadow({ w, h, x, z, opacity = 0.35 }: { w: number; h: number; x: number; z: number; opacity?: number }) {
+/** Solid soft rect — radial gradients force large texture uploads in CSS 3D. */
+function FloorShadow({ w, h, x, z, opacity = 0.18 }: { w: number; h: number; x: number; z: number; opacity?: number }) {
   return (
     <div
       data-anim="shadow"
-      data-cull={z - h / 2} style={{
+      data-cull={z - h / 2}
+      style={{
         ...place(w, h, x, MUSEUM.floorY - 1, z, "rotateX(90deg)"),
-        background: `radial-gradient(ellipse at center, rgb(0 0 0 / ${opacity}), transparent 68%)`,
+        background: `rgb(15 23 42 / ${opacity})`,
       }}
       className="museum-plane"
     />
@@ -122,9 +125,10 @@ function Framed({ project }: { project: Project }) {
       <div
         data-anim="light"
         className="museum-plane"
-        data-cull={-300} style={{
-          ...place(1300, 760, 130, -330, -298),
-          background: "radial-gradient(ellipse at center, rgb(255 255 255 / 0.9), transparent 68%)",
+        data-cull={-300}
+        style={{
+          ...place(1260, 720, 130, -330, -298),
+          background: "rgb(255 255 255 / 0.55)",
         }}
       />
       <div
@@ -191,11 +195,12 @@ function Cinematic({ project }: { project: Project }) {
     <>
       <div
         className="museum-plane"
-        data-cull={-760} style={{
-          ...place(1800, 900, 120, -170, -760),
-          background: "radial-gradient(ellipse at center, rgb(54 87 255 / 0.22), transparent 62%)",
-        }}
         data-anim="halo"
+        data-cull={-760}
+        style={{
+          ...place(1600, 800, 120, -170, -760),
+          background: "rgb(54 87 255 / 0.16)",
+        }}
       />
       <div data-cull={-700} style={place(2100, 1060, 120, -190, -700)}>
         <div className="relative h-full w-full">
@@ -203,25 +208,26 @@ function Cinematic({ project }: { project: Project }) {
           <div data-anim="cover" className="pointer-events-none absolute inset-0 bg-[#0a0f1c]" />
         </div>
       </div>
-      {[-520, 760].map((x) => (
+      {[-480, 720].map((x) => (
         <div
           key={x}
           data-anim="beam"
           className="museum-plane"
-          data-cull={-560} style={{
-            ...place(620, 1100, x, -160, -560),
-            background: "linear-gradient(to bottom, rgb(214 224 255 / 0.22), rgb(214 224 255 / 0))",
-            clipPath: "polygon(45% 0, 55% 0, 100% 100%, 0 100%)",
+          data-cull={-560}
+          style={{
+            ...place(220, 1000, x, -160, -560),
+            background: "rgb(214 224 255 / 0.12)",
           }}
         />
       ))}
       <div
         className="museum-plane"
-        data-cull={-730} style={{
-          ...place(1600, 460, 120, MUSEUM.floorY - 1, -380, "rotateX(90deg)"),
-          background: "radial-gradient(ellipse at center, rgb(200 214 255 / 0.16), transparent 65%)",
-        }}
         data-anim="pool"
+        data-cull={-730}
+        style={{
+          ...place(1400, 360, 120, MUSEUM.floorY - 1, -380, "rotateX(90deg)"),
+          background: "rgb(200 214 255 / 0.1)",
+        }}
       />
     </>
   );

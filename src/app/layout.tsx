@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   title: `${profile.name} — ${profile.title}`,
   description: profile.hero.intro,
   openGraph: {
-    title: `${profile.name} — Digital Museum`,
+    title: `${profile.name} — Portfolio`,
     description: profile.hero.intro,
     type: "website",
   },

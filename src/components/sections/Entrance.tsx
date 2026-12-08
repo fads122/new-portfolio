@@ -84,13 +84,12 @@ export default function Entrance() {
         ]}
       />
 
-      {/* Exhibition metadata */}
+      {/* Personal portfolio framing */}
       <div data-hero-fade className="label-mono relative z-10 flex justify-between text-muted">
         <span>
-          <span className="text-ink">Room 01</span> — Entrance hall
+          <span className="text-ink">Portfolio</span> — {profile.title}
         </span>
-        <span className="hidden md:block">Permanent collection · Exhibition Nº 001</span>
-        <span className="md:hidden">Nº 001</span>
+        <span>{profile.location}</span>
       </div>
 
       {/* Sculpture */}
@@ -108,27 +107,32 @@ export default function Entrance() {
         </div>
       </div>
 
-      {/* Headline */}
+      {/* Name as the hero brand */}
       <div data-depth="1" className="relative z-10 mt-auto">
         <RevealText
           as="h1"
           trigger="intro"
           delay={0.15}
           stagger={0.12}
-          lines={[profile.hero.headline[0], `_${profile.hero.headline[1]}_`, profile.hero.headline[2]]}
-          lineClassNames={["", "pl-[8vw] md:pl-[14vw]", ""]}
-          className="font-display text-[clamp(3rem,10.5vw,10.5rem)]"
+          lines={[profile.hero.headline[0], `_${profile.hero.headline[1]}_`]}
+          lineClassNames={["", "pl-[6vw] md:pl-[10vw]"]}
+          className="font-display text-[clamp(3.25rem,11vw,10.5rem)]"
         />
+        <p data-hero-fade className="mt-5 max-w-xl font-display text-xl leading-snug text-ink/75 md:mt-7 md:text-2xl">
+          {profile.hero.tagline}
+        </p>
       </div>
 
-      {/* Footer row */}
+      {/* Supporting row */}
       <div
         data-depth="2"
         className="relative z-10 mt-10 grid grid-cols-1 gap-8 md:mt-14 md:grid-cols-12 md:items-end"
       >
         <div data-hero-fade className="md:col-span-4">
-          <p className="font-display text-3xl leading-none md:text-4xl">{profile.name}</p>
-          <p className="label-mono mt-3 text-muted">{profile.title}</p>
+          <p className="label-mono text-muted">Currently</p>
+          <p className="mt-2 max-w-[16rem] text-[0.95rem] leading-snug text-ink/80">
+            {profile.availability.label}
+          </p>
         </div>
         <p data-hero-fade className="max-w-sm text-[0.95rem] leading-relaxed text-ink/70 md:col-span-5">
           {profile.hero.intro}
@@ -136,13 +140,13 @@ export default function Entrance() {
         <div data-hero-fade className="md:col-span-3 md:justify-self-end">
           <button
             type="button"
-            onClick={() => scrollToTarget("#about")}
+            onClick={() => scrollToTarget("#works")}
             className="label-mono group flex items-center gap-4 text-ink"
           >
             <span className="relative block h-14 w-px overflow-hidden bg-ink/15">
               <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.2s_var(--ease-museum)_infinite] bg-ink" />
             </span>
-            Scroll to enter
+            View my work
             <ArrowDown size={14} strokeWidth={1.25} className="transition-transform duration-500 group-hover:translate-y-1" />
           </button>
         </div>

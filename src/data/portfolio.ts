@@ -46,7 +46,9 @@ export const profile = {
     label: "Currently Software Engineer 1 at Quanby Solutions Inc.",
   },
   hero: {
-    headline: ["Designing", "the digital", "experience."],
+    /** Display name as the hero brand — first viewport must read as *your* site. */
+    headline: ["Christian", "Montesor"],
+    tagline: "I build the web apps teams ship and rely on.",
     intro:
       "Full stack software engineer building scalable web applications with Next.js and Angular — from secure legal and healthcare platforms to the tools teams run on every day.",
   },

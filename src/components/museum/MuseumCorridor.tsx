@@ -3,7 +3,11 @@ import { MUSEUM, WALL_HEIGHT, endWallZ, roomZ } from "./geometry";
 
 type Segment = { center: number; length: number; dark: boolean; key: string };
 
-/** Floor, ceiling and walls, built as one segment per room so each room can have its own mood. */
+/**
+ * One short shell per room so far/behind segments can be culled.
+ * Detail is solid-colour bands only — Chrome keeps those as cheap quads.
+ * No gradients, no hairlines, no giant unculled corridor.
+ */
 export default function MuseumCorridor({ projects }: { projects: Project[] }) {
   const L = MUSEUM.roomSpacing;
   const entranceEnd = roomZ(0) + L / 2;
@@ -26,7 +30,6 @@ export default function MuseumCorridor({ projects }: { projects: Project[] }) {
       key: "exit",
       center: roomZ(projects.length - 1) - 0.75 * L,
       length: L / 2,
-      // A dark last room carries on to the end wall; a light exit would peek past its artwork.
       dark: projects.at(-1)?.exhibit === "cinematic",
     },
   ];
@@ -44,31 +47,42 @@ export default function MuseumCorridor({ projects }: { projects: Project[] }) {
 
 const PALETTE = {
   light: {
-    floor: "#d8dee8",
-    wall: "#e9eef5",
-    ceiling: "#f2f5f9",
-    floorLine: "rgb(15 23 42 / 0.07)",
-    floorSheen: "rgb(255 255 255 / 0.18)",
-    wallLine: "rgb(15 23 42 / 0.06)",
-    baseboard: "rgb(15 23 42 / 0.1)",
-    lightStrip: "rgb(255 255 255 / 0.95)",
+    floor: "#b4bccb",
+    runner: "#d5dce8",
+    runnerEdge: "#8fa0c4",
+    joint: "#a5aec0",
+    wall: "#eef1f6",
+    wainscot: "#cfd6e3",
+    rail: "#b3bccd",
+    pilaster: "#e3e8f0",
+    cove: "#3657ff",
+    ceiling: "#e6ebf3",
+    beam: "#d8dfea",
+    lightStrip: "#ffffff",
+    door: "#c3ccdb",
   },
   dark: {
-    floor: "#0e1527",
-    wall: "#0c1222",
-    ceiling: "#0a0f1c",
-    floorLine: "rgb(255 255 255 / 0.04)",
-    floorSheen: "rgb(54 87 255 / 0.08)",
-    wallLine: "rgb(255 255 255 / 0.035)",
-    baseboard: "rgb(255 255 255 / 0.05)",
-    lightStrip: "rgb(255 255 255 / 0.05)",
+    floor: "#0a101c",
+    runner: "#121a2c",
+    runnerEdge: "#2a3a66",
+    joint: "#141c2e",
+    wall: "#0e1524",
+    wainscot: "#151d2f",
+    rail: "#1f2a42",
+    pilaster: "#121a2b",
+    cove: "#5b74ff",
+    ceiling: "#080d18",
+    beam: "#0d1322",
+    lightStrip: "#1c2747",
+    door: "#1a2438",
   },
 };
 
 /**
- * Every plane here is a single solid colour. Chrome draws solid-colour layers
- * as plain quads with no texture to paint or upload, which is what keeps the
- * corridor smooth; the details are thin solid strips rather than gradients.
+ * Every plane is one solid colour. Chrome draws those as plain quads with no
+ * texture to paint or upload, so the detail below costs almost nothing.
+ * Details are ≥ 6px wide so they do not shimmer when seen at grazing angles,
+ * and they live inside the segment node, so they are culled with it.
  */
 function CorridorSegment({ center, length, dark }: Omit<Segment, "key">) {
   const W = MUSEUM.width;
@@ -76,129 +90,296 @@ function CorridorSegment({ center, length, dark }: Omit<Segment, "key">) {
   const { floorY, ceilingY } = MUSEUM;
   const near = center + length / 2;
   const far = center - length / 2;
-  // Overlaps hide hairline seams: 2px between segments, O px where the walls
-  // meet the floor and ceiling (otherwise the stage shows through at the corners).
   const len = length + 2;
   const O = 12;
   const c = dark ? PALETTE.dark : PALETTE.light;
+  const WAINSCOT = 340;
+  const RUNNER = 960;
+  const BAY = 1400; // spacing of pilasters, beams and floor joints
 
   const plane = (w: number, h: number, color: string, transform: string) => ({
     width: w,
     height: h,
     background: color,
-    transformOrigin: "0 0",
+    transformOrigin: "0 0" as const,
     transform,
   });
+  // Surfaces, each nudged 1–3px off its parent so planes never z-fight.
+  const onFloor = (x: number, z: number, lift = 2) =>
+    `translate3d(${x}px, ${floorY - lift}px, ${z}px) rotateX(90deg)`;
+  const onCeiling = (x: number, z: number, drop = 2) =>
+    `translate3d(${x}px, ${ceilingY + drop}px, ${z}px) rotateX(-90deg)`;
+  const onLeft = (y: number, z: number, inset = 2) =>
+    `translate3d(${-W / 2 + inset}px, ${y}px, ${z}px) rotateY(90deg)`;
+  const onRight = (y: number, z: number, inset = 2) =>
+    `translate3d(${W / 2 - inset}px, ${y}px, ${z}px) rotateY(-90deg)`;
 
-  const floorAt = (x: number) => `translate3d(${x}px, ${floorY - 1}px, ${far - 1}px) rotateX(90deg)`;
-  const ceilingAt = (x: number) => `translate3d(${x}px, ${ceilingY + 1}px, ${near + 1}px) rotateX(-90deg)`;
+  // Bays across the segment (interior positions only).
+  const bays: number[] = [];
+  for (let z = far + BAY / 2; z < near - 200; z += BAY) bays.push(z);
 
-  const crossings: number[] = [];
-  for (let z = far + 350; z < near; z += 700) crossings.push(z);
-  const pilasters: number[] = [];
-  for (let z = far + 700; z < near; z += 1400) pilasters.push(z);
+  const COVE_Y = ceilingY + 220; // thin accent line under the cornice
+  const RAIL_Y = floorY - WAINSCOT - 14; // chair rail on top of the wainscot
 
   return (
-    <div className="museum-node" style={{ left: 0, top: 0 }} data-cull-abs={far - 1} data-cull-near={near + 1}>
-      {/* Main surfaces */}
+    <div
+      className="museum-node"
+      style={{ left: 0, top: 0 }}
+      data-cull-abs={far - 1}
+      data-cull-near={near + 1}
+    >
+      {/* ── Base shell ── */}
       <div
         className="museum-plane"
-        style={plane(W + 2 * O, len, c.floor, `translate3d(${-W / 2 - O}px, ${floorY}px, ${far - 1}px) rotateX(90deg)`)}
+        style={plane(
+          W + 2 * O,
+          len,
+          c.floor,
+          `translate3d(${-W / 2 - O}px, ${floorY}px, ${far - 1}px) rotateX(90deg)`,
+        )}
       />
       <div
         className="museum-plane"
-        style={plane(W + 2 * O, len, c.ceiling, `translate3d(${-W / 2 - O}px, ${ceilingY}px, ${near + 1}px) rotateX(-90deg)`)}
+        style={plane(
+          W + 2 * O,
+          len,
+          c.ceiling,
+          `translate3d(${-W / 2 - O}px, ${ceilingY}px, ${near + 1}px) rotateX(-90deg)`,
+        )}
       />
       <div
         className="museum-plane"
-        style={plane(len, H + 2 * O, c.wall, `translate3d(${-W / 2}px, ${ceilingY - O}px, ${near + 1}px) rotateY(90deg)`)}
+        style={plane(
+          len,
+          H + 2 * O,
+          c.wall,
+          `translate3d(${-W / 2}px, ${ceilingY - O}px, ${near + 1}px) rotateY(90deg)`,
+        )}
       />
       <div
         className="museum-plane"
-        style={plane(len, H + 2 * O, c.wall, `translate3d(${W / 2}px, ${ceilingY - O}px, ${far - 1}px) rotateY(-90deg)`)}
+        style={plane(
+          len,
+          H + 2 * O,
+          c.wall,
+          `translate3d(${W / 2}px, ${ceilingY - O}px, ${far - 1}px) rotateY(-90deg)`,
+        )}
       />
 
-      {/* Floor: centre sheen and tile joints */}
-      <div className="museum-plane" style={plane(520, len, c.floorSheen, floorAt(-260))} />
-      {[-900, -300, 300, 900].map((x) => (
-        <div key={x} className="museum-plane" style={plane(3, len, c.floorLine, floorAt(x))} />
-      ))}
-      {crossings.map((z) => (
+      {/* ── Floor: runner with accent borders, and stone joints between bays ── */}
+      <div
+        className="museum-plane"
+        style={plane(RUNNER, len, c.runner, onFloor(-RUNNER / 2, far - 1, 1))}
+      />
+      {[-RUNNER / 2 - 18, RUNNER / 2 + 8].map((x) => (
         <div
-          key={z}
+          key={x}
           className="museum-plane"
-          style={plane(W, 3, c.floorLine, `translate3d(${-W / 2}px, ${floorY - 1}px, ${z}px) rotateX(90deg)`)}
+          style={plane(10, len, c.runnerEdge, onFloor(x, far - 1))}
+        />
+      ))}
+      {bays.map((z) => (
+        <div
+          key={`j${z}`}
+          className="museum-plane"
+          style={plane(W, 8, c.joint, onFloor(-W / 2, z, 1))}
         />
       ))}
 
-      {/* Ceiling light strips */}
-      {[-0.2 * W, 0.19 * W].map((x) => (
-        <div key={x} className="museum-plane" style={plane(26, len, c.lightStrip, ceilingAt(x))} />
+      {/* ── Ceiling: two light strips and cross beams ── */}
+      {[-0.22 * W, 0.22 * W - 40].map((x) => (
+        <div
+          key={x}
+          className="museum-plane"
+          style={plane(40, len, c.lightStrip, onCeiling(x, near + 1, 3))}
+        />
+      ))}
+      {bays.map((z) => (
+        <div
+          key={`b${z}`}
+          className="museum-plane"
+          style={plane(W, 90, c.beam, onCeiling(-W / 2, z + 45))}
+        />
       ))}
 
-      {/* Walls: pilaster joints and baseboards */}
-      {pilasters.map((z) => (
-        <div key={`l${z}`} className="museum-plane" style={plane(4, H, c.wallLine, `translate3d(${-W / 2 + 1}px, ${ceilingY}px, ${z}px) rotateY(90deg)`)} />
-      ))}
-      {pilasters.map((z) => (
-        <div key={`r${z}`} className="museum-plane" style={plane(4, H, c.wallLine, `translate3d(${W / 2 - 1}px, ${ceilingY}px, ${z}px) rotateY(-90deg)`)} />
-      ))}
+      {/* ── Walls: wainscot, chair rail, accent cove line and pilasters ── */}
       <div
         className="museum-plane"
-        style={plane(len, 12, c.baseboard, `translate3d(${-W / 2 + 1}px, ${floorY - 12}px, ${near + 1}px) rotateY(90deg)`)}
+        style={plane(
+          len,
+          WAINSCOT,
+          c.wainscot,
+          onLeft(floorY - WAINSCOT, near + 1, 1),
+        )}
       />
       <div
         className="museum-plane"
-        style={plane(len, 12, c.baseboard, `translate3d(${W / 2 - 1}px, ${floorY - 12}px, ${far - 1}px) rotateY(-90deg)`)}
+        style={plane(
+          len,
+          WAINSCOT,
+          c.wainscot,
+          onRight(floorY - WAINSCOT, far - 1, 1),
+        )}
       />
+      <div
+        className="museum-plane"
+        style={plane(len, 14, c.rail, onLeft(RAIL_Y, near + 1))}
+      />
+      <div
+        className="museum-plane"
+        style={plane(len, 14, c.rail, onRight(RAIL_Y, far - 1))}
+      />
+      <div
+        className="museum-plane"
+        style={plane(len, 6, c.cove, onLeft(COVE_Y, near + 1))}
+      />
+      <div
+        className="museum-plane"
+        style={plane(len, 6, c.cove, onRight(COVE_Y, far - 1))}
+      />
+      {bays.map((z) => (
+        <div
+          key={`pl${z}`}
+          className="museum-plane"
+          style={plane(70, H, c.pilaster, onLeft(ceilingY, z + 35, 3))}
+        />
+      ))}
+      {bays.map((z) => (
+        <div
+          key={`pr${z}`}
+          className="museum-plane"
+          style={plane(70, H, c.pilaster, onRight(ceilingY, z - 35, 3))}
+        />
+      ))}
     </div>
   );
 }
 
-/** Wall with a doorway that the camera walks through. */
 function EntranceWall() {
   const W = MUSEUM.width;
   const { floorY, ceilingY, doorWidth, doorTop, entranceZ } = MUSEUM;
   const side = (W - doorWidth) / 2;
   const lintel = doorTop - ceilingY;
+  const frame = 56;
+  const c = PALETTE.light;
 
   const block = (w: number, h: number, x: number, y: number) => ({
     width: w,
     height: h,
-    transformOrigin: "0 0",
+    transformOrigin: "0 0" as const,
     transform: `translate3d(${x}px, ${y}px, ${entranceZ}px)`,
   });
 
   return (
-    <div className="museum-node" style={{ left: 0, top: 0 }} data-cull-abs={entranceZ - 80}>
-      <div className="museum-plane bg-paper-deep" style={block(side, WALL_HEIGHT, -W / 2, ceilingY)}>
-        <div className="absolute right-16 top-[52%] text-right font-mono text-[22px] uppercase tracking-[0.3em] text-ink/40">
+    <div
+      className="museum-node"
+      style={{ left: 0, top: 0 }}
+      data-cull-abs={entranceZ - 80}
+    >
+      <div
+        className="museum-plane"
+        style={{
+          ...block(side, WALL_HEIGHT, -W / 2, ceilingY),
+          background: c.wall,
+        }}
+      >
+        <div
+          className="absolute bottom-0 right-0 h-[340px] w-full"
+          style={{ background: c.wainscot }}
+        />
+        <div className="absolute right-16 top-[46%] text-right font-mono text-[22px] uppercase tracking-[0.3em] text-ink/40">
           Wing A
           <br />
           Permanent collection
         </div>
       </div>
-      <div className="museum-plane bg-paper-deep" style={block(side, WALL_HEIGHT, doorWidth / 2, ceilingY)}>
-        <div className="absolute left-16 top-[52%] font-mono text-[22px] uppercase tracking-[0.3em] text-ink/40">
+      <div
+        className="museum-plane"
+        style={{
+          ...block(side, WALL_HEIGHT, doorWidth / 2, ceilingY),
+          background: c.wall,
+        }}
+      >
+        <div
+          className="absolute bottom-0 left-0 h-[340px] w-full"
+          style={{ background: c.wainscot }}
+        />
+        <div className="absolute left-16 top-[46%] font-mono text-[22px] uppercase tracking-[0.3em] text-ink/40">
           Rooms 01 — ∞
           <br />
           Please walk through
         </div>
       </div>
-      <div className="museum-plane bg-paper-deep" style={block(doorWidth, lintel, -doorWidth / 2, ceilingY)}>
+      <div
+        className="museum-plane"
+        style={{
+          ...block(doorWidth, lintel, -doorWidth / 2, ceilingY),
+          background: c.wall,
+        }}
+      >
         <div className="absolute inset-x-0 bottom-14 text-center font-mono text-[26px] uppercase tracking-[0.5em] text-ink/50">
           The main exhibition
         </div>
       </div>
-      {/* Door jamb shading */}
       <div
         className="museum-plane"
         style={{
-          width: 80,
-          height: floorY - doorTop,
+          ...block(frame, floorY - doorTop, -doorWidth / 2 - frame, doorTop),
+          background: c.door,
+        }}
+      />
+      <div
+        className="museum-plane"
+        style={{
+          ...block(frame, floorY - doorTop, doorWidth / 2, doorTop),
+          background: c.door,
+        }}
+      />
+      <div
+        className="museum-plane"
+        style={{
+          ...block(
+            doorWidth + frame * 2,
+            48,
+            -doorWidth / 2 - frame,
+            doorTop - 48,
+          ),
+          background: c.door,
+        }}
+      />
+      {/* Thin accent reveal on the inside edge of the frame */}
+      <div
+        className="museum-plane"
+        style={{
+          ...block(6, floorY - doorTop, -doorWidth / 2 - 6, doorTop),
+          background: c.cove,
+          transform: `translate3d(${-doorWidth / 2 - 6}px, ${doorTop}px, ${entranceZ + 1}px)`,
+        }}
+      />
+      <div
+        className="museum-plane"
+        style={{
+          ...block(6, floorY - doorTop, doorWidth / 2, doorTop),
+          background: c.cove,
+          transform: `translate3d(${doorWidth / 2}px, ${doorTop}px, ${entranceZ + 1}px)`,
+        }}
+      />
+      <div
+        className="museum-plane"
+        style={{
+          ...block(doorWidth, 6, -doorWidth / 2, doorTop - 6),
+          background: c.cove,
+          transform: `translate3d(${-doorWidth / 2}px, ${doorTop - 6}px, ${entranceZ + 1}px)`,
+        }}
+      />
+      <div
+        className="museum-plane"
+        style={{
+          width: doorWidth + frame * 2,
+          height: 44,
+          background: c.door,
           transformOrigin: "0 0",
-          background: "linear-gradient(to right, rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.02))",
-          transform: `translate3d(${-doorWidth / 2}px, ${doorTop}px, ${entranceZ}px) rotateY(90deg)`,
+          transform: `translate3d(${-doorWidth / 2 - frame}px, ${floorY - 1}px, ${entranceZ + 4}px) rotateX(90deg)`,
         }}
       />
     </div>
@@ -207,16 +388,27 @@ function EntranceWall() {
 
 function EndWall({ z }: { z: number }) {
   const W = MUSEUM.width;
+  const c = PALETTE.light;
   return (
     <div className="museum-node" style={{ left: 0, top: 0 }}>
-      {/* Solid wall, with the lettering on its own smaller plane just in front. */}
       <div
-        className="museum-plane bg-paper-deep"
+        className="museum-plane"
         style={{
           width: W,
           height: WALL_HEIGHT,
+          background: c.wall,
           transformOrigin: "0 0",
           transform: `translate3d(${-W / 2}px, ${MUSEUM.ceilingY}px, ${z}px)`,
+        }}
+      />
+      <div
+        className="museum-plane"
+        style={{
+          width: W,
+          height: 340,
+          background: c.wainscot,
+          transformOrigin: "0 0",
+          transform: `translate3d(${-W / 2}px, ${MUSEUM.floorY - 340}px, ${z + 1}px)`,
         }}
       />
       <div
@@ -225,7 +417,7 @@ function EndWall({ z }: { z: number }) {
           width: 1700,
           height: 700,
           transformOrigin: "0 0",
-          transform: `translate3d(-850px, -440px, ${z + 2}px)`,
+          transform: `translate3d(-850px, -440px, ${z + 3}px)`,
         }}
       >
         <p className="font-mono text-[24px] uppercase tracking-[0.4em] text-ink/50">

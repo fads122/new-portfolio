@@ -89,7 +89,7 @@ export default function Navbar() {
             </span>
             <span className="label-mono hidden sm:block">
               {profile.name}
-              <span className="block opacity-60">Digital Museum</span>
+              <span className="block opacity-60">Portfolio</span>
             </span>
           </a>
 

@@ -87,9 +87,9 @@ export default function HeroSculpture() {
         className="sculpture-face label-mono whitespace-nowrap text-ink/55"
         style={{ transform: "translate3d(120px, -330px, 40px)" }}
       >
-        Fig. 01 — Stack study
+        Fig. 01 — {profile.shortName}
         <br />
-        <span className="text-ink/35">TS · CSS 3D · 1:1</span>
+        <span className="text-ink/35">Stack study · 1:1</span>
       </div>
     </div>
   );
@@ -216,7 +216,7 @@ function Terminal() {
         </p>
         <p className="text-white/50">▲ Next.js · ready in 412ms</p>
         <p>
-          <span className="text-mint">✓</span> compiled <span className="text-cyan-soft">/museum</span>
+          <span className="text-mint">✓</span> compiled <span className="text-cyan-soft">/portfolio</span>
         </p>
         <p>
           <span className="text-accent-soft">$</span>{" "}
