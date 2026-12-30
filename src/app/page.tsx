@@ -1,30 +1,37 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Preloader from "@/components/sections/Preloader";
-import Entrance from "@/components/sections/Entrance";
-import AboutExhibition from "@/components/sections/AboutExhibition";
+import Hero from "@/components/sections/Hero";
+import SelectedWork from "@/components/sections/SelectedWork";
+import About from "@/components/sections/About";
 import Expertise from "@/components/sections/Expertise";
 import Process from "@/components/sections/Process";
 import Experience from "@/components/sections/Experience";
-import ContactExhibition from "@/components/sections/ContactExhibition";
-import MuseumScene from "@/components/museum/MuseumScene";
-import { projects } from "@/data/projects";
+import Contact from "@/components/sections/Contact";
+import TechMarquee from "@/components/sections/TechMarquee";
+import Highlights from "@/components/sections/Highlights";
+import SiteBackground from "@/components/ui/SiteBackground";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import BackToTop from "@/components/ui/BackToTop";
 
 export default function Home() {
   return (
-    <>
-      <Preloader />
+    <div className="relative isolate min-h-screen text-ink">
+      <SiteBackground />
+      <ScrollProgress />
       <Navbar />
-      <main>
-        <Entrance />
-        <AboutExhibition />
+      <main id="main-content">
+        <Hero />
+        <TechMarquee />
+        <Highlights />
+        <SelectedWork />
+        <About />
         <Expertise />
-        <MuseumScene projects={projects} />
         <Process />
         <Experience />
-        <ContactExhibition />
+        <Contact />
       </main>
       <Footer />
-    </>
+      <BackToTop />
+    </div>
   );
 }

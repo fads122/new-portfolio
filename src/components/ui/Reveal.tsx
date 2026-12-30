@@ -1,61 +1,62 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { EASE, prefersReducedMotion, registerGsap } from "@/lib/animations";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
 
-type Props = {
-  children: ReactNode;
-  className?: string;
-  as?: "div" | "section" | "ul" | "ol" | "article";
-  id?: string;
-  stagger?: number;
-  y?: number;
-  start?: string;
-};
+gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Fades + lifts every descendant marked with [data-fade] when the block
- * scrolls into view. Lets server-rendered sections animate without
- * becoming client components themselves.
- */
 export default function Reveal({
   children,
   className,
-  as: Tag = "div",
-  id,
-  stagger = 0.08,
-  y = 28,
-  start = "top 82%",
-}: Props) {
-  const ref = useRef<HTMLElement>(null);
+  delay = 0,
+  y = 18,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const { gsap } = registerGsap();
-    const targets = el.querySelectorAll<HTMLElement>("[data-fade]");
-    if (!targets.length) return;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        targets,
-        { autoAlpha: 0, y },
+        el,
+        { opacity: 0, y },
         {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
-          duration: 1.2,
-          ease: EASE.soft,
-          stagger,
-          scrollTrigger: { trigger: el, start, once: true },
+          duration: 0.6,
+          delay,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
         },
       );
     }, el);
+
     return () => ctx.revert();
-  }, [stagger, y, start]);
+  }, [delay, y]);
 
   return (
-    <Tag ref={ref as never} id={id} className={cn(className)}>
+    <div ref={ref} className={cn(className)}>
       {children}
-    </Tag>
+    </div>
   );
 }

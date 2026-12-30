@@ -2,29 +2,36 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { MEDIA, registerGsap } from "@/lib/animations";
-import { setLenis } from "@/lib/scroll";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-/** Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync. */
+gsap.registerPlugin(ScrollTrigger);
+
 export default function SmoothScroll() {
   useEffect(() => {
-    const { gsap, ScrollTrigger } = registerGsap();
-    if (window.matchMedia(MEDIA.reduced).matches) return;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReduced || isCoarsePointer) return;
 
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
-    setLenis(lenis);
+    const lenis = new Lenis({
+      duration: 1.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
+
     lenis.on("scroll", ScrollTrigger.update);
-    // Handy for debugging scroll-driven scenes from the console.
-    if (process.env.NODE_ENV !== "production") Object.assign(window, { __lenis: lenis });
 
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(raf);
+      gsap.ticker.remove(tick);
       lenis.destroy();
-      setLenis(null);
     };
   }, []);
 

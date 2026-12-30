@@ -1,17 +1,9 @@
-/**
- * ─────────────────────────────────────────────────────────────
- *  PORTFOLIO CONTENT — edit everything about *you* here.
- *  Anything in [square brackets] is a placeholder to replace.
- *  Projects live in ./projects.ts.
- * ─────────────────────────────────────────────────────────────
- */
-
 export type NavItem = { id: string; label: string };
 
 export type SocialLink = { label: string; href: string; handle?: string };
 
 export type SkillCategory = {
-  code: string; // archive classification code, e.g. "A"
+  code: string;
   name: string;
   note: string;
   items: string[];
@@ -30,34 +22,32 @@ export type TimelineEntry = {
   title: string;
   organization: string;
   description: string;
+  current?: boolean;
 };
 
 export const profile = {
   name: "Christian Montesor",
-  /** Full legal name, decoded letter by letter in the loading sequence. */
   fullName: "Christian Lotino Montesor",
-  /** Shown in the preloader and footer. Keep it short. */
   shortName: "Chan Montesor",
   title: "Full Stack Software Engineer",
   location: "Philippines",
+  timezone: "UTC+8",
   email: "christianmontesor@gmail.com",
   availability: {
     open: false,
     label: "Currently Software Engineer 1 at Quanby Solutions Inc.",
   },
   hero: {
-    /** Display name as the hero brand — first viewport must read as *your* site. */
-    headline: ["Christian", "Montesor"],
+    headline: ["Christian", "Montesor"] as [string, string],
     tagline: "I build the web apps teams ship and rely on.",
     stack: ["Next.js", "Angular", "TypeScript", "Supabase"],
     intro:
       "Full stack software engineer building scalable web applications with Next.js and Angular — from secure legal and healthcare platforms to the tools teams run on every day.",
   },
-  /** Put your photo in /public (e.g. /public/portrait.jpg) and set the path here. */
   portrait: "/portrait.jpg" as string | null,
   portraitAlt: "Portrait of Christian Montesor",
   about: {
-    title: ["The mind", "behind the machine."],
+    title: ["The mind", "behind the machine."] as [string, string],
     paragraphs: [
       "I build scalable web applications where reliable engineering meets purposeful design.",
       "As a full stack engineer I work across the whole stack with Next.js, Angular and Supabase — streamlining development workflows and automating processes so systems stay dependable as they grow.",
@@ -77,17 +67,17 @@ export const profile = {
     ],
   },
   contact: {
-    title: ["Have an idea?", "Let's build it."],
+    title: ["Have an idea?", "Let's build it."] as [string, string],
     text: "Every great digital experience begins with a conversation.",
   },
 };
 
 export const navItems: NavItem[] = [
-  { id: "home", label: "Home" },
+  { id: "works", label: "Work" },
   { id: "about", label: "About" },
-  { id: "expertise", label: "Expertise" },
-  { id: "works", label: "Works" },
+  { id: "expertise", label: "Stack" },
   { id: "process", label: "Process" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -162,6 +152,7 @@ export const timeline: TimelineEntry[] = [
     period: "Jan 2026 — Present",
     title: "Software Engineer 1",
     organization: "Quanby Solutions Inc.",
+    current: true,
     description:
       "Member of the team building a Supreme Court–accredited digital notarization system with blockchain document integrity, KYC verification, WebRTC video conferencing and secure digital signing. Built the doctor and patient modules of a digital hospital system, including its real-time video consultation suite, and the Auditor, Patient and Billing portals of an electronic medical record system.",
   },
