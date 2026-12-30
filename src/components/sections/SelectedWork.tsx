@@ -46,7 +46,7 @@ export default function SelectedWork() {
               <SpotlightCard
                 tilt={4}
                 style={{ "--spot-color": project.accent } as ReactCSSProperties}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/90 backdrop-blur-sm transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_18px_40px_-18px_rgba(15,23,42,0.25)] dark:hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-[0_18px_40px_-18px_rgba(15,23,42,0.25)] dark:hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]"
               >
                 {/* Visual schematic */}
                 <button
@@ -143,7 +143,7 @@ export default function SelectedWork() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-4"
           onClick={() => setSelected(null)}
         >
           <div

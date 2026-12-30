@@ -23,7 +23,7 @@ export default function Contact() {
     <section id="contact" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="contact-panel relative overflow-hidden rounded-3xl border border-line bg-surface/85 p-8 backdrop-blur-sm sm:p-12 lg:p-16">
+          <div className="contact-panel relative overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-12 lg:p-16">
             <div
               aria-hidden="true"
               className="bg-hero-glow pointer-events-none absolute inset-0 opacity-75"
@@ -83,7 +83,7 @@ export default function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between rounded-2xl border border-line bg-paper/90 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong"
+                    className="group flex items-center justify-between rounded-2xl border border-line bg-paper p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong"
                   >
                     <div>
                       <p className="font-display text-base font-semibold text-ink">

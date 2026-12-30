@@ -63,7 +63,7 @@ export default function Experience() {
             <div
               role="tablist"
               aria-label="Filter timeline entries"
-              className="inline-flex self-start rounded-full border border-line bg-surface/85 p-1 backdrop-blur-sm sm:self-auto"
+              className="inline-flex self-start rounded-full border border-line bg-surface p-1 sm:self-auto"
             >
               {(
                 [
@@ -103,7 +103,7 @@ export default function Experience() {
 
           {filtered.map((entry, idx) => (
             <Reveal key={`${entry.title}-${entry.period}`} delay={Math.min(idx * 0.04, 0.2)}>
-              <li className="group relative grid gap-4 rounded-2xl border border-line bg-surface/85 p-5 backdrop-blur-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong sm:p-6 md:grid-cols-12 md:gap-6">
+              <li className="group relative grid gap-4 rounded-2xl border border-line bg-surface p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong sm:p-6 md:grid-cols-12 md:gap-6">
                 <span
                   aria-hidden="true"
                   className={cn(

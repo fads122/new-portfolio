@@ -98,7 +98,7 @@ export default function Highlights() {
               <Reveal key={stat.label} delay={idx * 0.06} className="h-full">
                 <SpotlightCard
                   tilt={4}
-                  className="flex h-full flex-col rounded-2xl border border-line bg-surface/80 p-4 backdrop-blur-sm sm:p-5"
+                  className="flex h-full flex-col rounded-2xl border border-line bg-surface p-4 sm:p-5"
                 >
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
                     <Icon className="h-4 w-4" />

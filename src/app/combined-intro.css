@@ -1,0 +1,306 @@
+/* Combined intro: logo assembly, then a full blueprint draft of the hero. 3300 ms. */
+.ci { --ci-total: 3300ms; --intro-duration: 3300ms; }
+
+/* Plain paper behind the logo; wiped to the right as the blueprint sweeps in. */
+.ci-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--intro-paper);
+  z-index: 3;
+  animation: ci-paper 3300ms cubic-bezier(.65,0,.3,1) both;
+}
+@keyframes ci-paper {
+  0%, 23% { transform: translate3d(0,0,0); }
+  40%, 100% { transform: translate3d(101%,0,0); }
+}
+
+.ci-sheet { position: absolute; inset: 0; z-index: 1; }
+.ci-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--intro-ink) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--intro-ink) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--intro-ink) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--intro-ink) 12%, transparent) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  animation: ci-grid 3300ms ease both;
+}
+@keyframes ci-grid {
+  0%, 22% { opacity: 0; transform: translate3d(-36px,0,0); }
+  40% { opacity: 1; transform: translate3d(0,0,0); }
+  88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ci-stage { position: absolute; inset: 0; animation: ci-stage-end 3300ms ease both; }
+@keyframes ci-stage-end { 0%, 84% { opacity: 1; } 95%, 100% { opacity: 0; } }
+.ci-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* Drafting sweep edge travelling with the paper wipe. */
+.ci-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--intro-ink);
+  opacity: 0;
+  animation: ci-sweep 3300ms cubic-bezier(.65,0,.3,1) both;
+}
+@keyframes ci-sweep {
+  0%, 22% { transform: translate3d(0,0,0); opacity: 0; }
+  24% { opacity: 1; }
+  39% { opacity: 1; }
+  41%, 100% { transform: translate3d(100vw,0,0); opacity: 0; }
+}
+
+/* Scan line passing over the drafted page. */
+.ci-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  margin-left: -120px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--intro-ink) 14%, transparent) 80%, color-mix(in srgb, var(--intro-ink) 70%, transparent));
+  opacity: 0;
+  animation: ci-scan 3300ms linear both;
+}
+@keyframes ci-scan {
+  0%, 50% { transform: translate3d(0,0,0); opacity: 0; }
+  52% { opacity: 1; }
+  66% { opacity: 1; }
+  68%, 100% { transform: translate3d(calc(100vw + 120px),0,0); opacity: 0; }
+}
+
+.ci-sheet-meta {
+  position: absolute;
+  z-index: 6;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  height: 26px;
+  border-bottom: 1px solid color-mix(in srgb, var(--intro-ink) 30%, transparent);
+  font: 500 11px/1.3 var(--font-mono);
+  letter-spacing: .08em;
+}
+.ci-sheet-meta span { position: absolute; top: 0; }
+.ci-meta-r { right: 0; animation: ci-fade-late 3300ms linear both; }
+.ci-meta-a { left: 0; animation: ci-meta-a 3300ms linear both; }
+.ci-meta-b { left: 0; animation: ci-meta-b 3300ms linear both; }
+@keyframes ci-meta-a { 0% { opacity: 0; } 4%, 22% { opacity: 1; } 28%, 100% { opacity: 0; } }
+@keyframes ci-meta-b { 0%, 28% { opacity: 0; } 36%, 86% { opacity: .9; } 96%, 100% { opacity: 0; } }
+@keyframes ci-fade-late { 0% { opacity: 0; } 4%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+/* Logo assembly (from demo 2), slightly tightened, then flight to the navbar. */
+.ci-guides { z-index: 4; animation-name: ci-guides; animation-duration: 3300ms; }
+@keyframes ci-guides {
+  0% { opacity: 0; }
+  5%, 22% { opacity: 1; }
+  32%, 100% { opacity: 0; }
+}
+.ci-flight {
+  z-index: 5;
+  --ci-x: -500px;
+  --ci-y: -400px;
+  --ci-scale: .13;
+  animation: ci-flight 3300ms cubic-bezier(.65,0,.25,1) both;
+}
+@keyframes ci-flight {
+  0%, 23% { transform: translate3d(0,0,0) scale(1); opacity: 1; }
+  41% { transform: translate3d(var(--ci-x),var(--ci-y),0) scale(var(--ci-scale)); opacity: 1; }
+  46%, 100% { transform: translate3d(var(--ci-x),var(--ci-y),0) scale(var(--ci-scale)); opacity: 0; }
+}
+.ci .cm-layer-code { animation-name: ci-code; animation-duration: 3300ms; }
+.ci .cm-layer-vector { animation-name: ci-vector; animation-duration: 3300ms; }
+.ci .cm-layer-glass { animation-name: ci-glass; animation-duration: 3300ms; }
+@keyframes ci-code {
+  0% { opacity: 0; transform: translate3d(-42%,-18%,0) rotate(-12deg); }
+  4% { opacity: 1; transform: translate3d(-42%,-18%,0) rotate(-12deg); }
+  15% { opacity: 1; transform: translate3d(0,0,0) rotate(0); }
+  21%, 100% { opacity: 0; transform: translate3d(0,0,0) rotate(0); }
+}
+@keyframes ci-vector {
+  0%, 3% { opacity: 0; transform: translate3d(42%,18%,0) rotate(12deg); }
+  7% { opacity: 1; transform: translate3d(42%,18%,0) rotate(12deg); }
+  17% { opacity: 1; transform: translate3d(0,0,0) rotate(0); }
+  23%, 100% { opacity: 0; transform: translate3d(0,0,0) rotate(0); }
+}
+@keyframes ci-glass {
+  0%, 13% { opacity: 0; transform: scale(.92); }
+  22%, 100% { opacity: 1; transform: scale(1); }
+}
+.ci-caption { animation-name: ci-caption; animation-duration: 3300ms; }
+@keyframes ci-caption { 0%, 22% { opacity: 1; } 28%, 100% { opacity: 0; } }
+.ci .cm-caption-1 { animation-duration: 3300ms; animation-name: ci-cap-1; }
+.ci .cm-caption-2 { animation-duration: 3300ms !important; animation-name: ci-cap-2 !important; }
+.ci .cm-caption-3 { animation-duration: 3300ms !important; animation-name: ci-cap-3 !important; }
+@keyframes ci-cap-1 { 0%, 8% { opacity: 1; } 11%, 100% { opacity: 0; } }
+@keyframes ci-cap-2 { 0%, 8% { opacity: 0; } 11%, 15% { opacity: 1; } 18%, 100% { opacity: 0; } }
+@keyframes ci-cap-3 { 0%, 15% { opacity: 0; } 18%, 100% { opacity: 1; } }
+
+/* Covers hide the real hero until each block renders in with a wipe. */
+.ci-cover {
+  position: absolute;
+  background: var(--intro-paper);
+  transform-origin: right center;
+  animation: ci-cover 3300ms cubic-bezier(.6,0,.3,1) both;
+}
+@keyframes ci-cover {
+  0% { transform: scaleX(1); opacity: 1; }
+  92% { transform: scaleX(0); opacity: 1; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+/* Wireframes drawn stroke by stroke. */
+.ci-wire {
+  fill: none;
+  stroke: var(--intro-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  opacity: 1;
+  animation: ci-draw 3300ms linear both;
+}
+.ci-wire-strong { stroke-width: 2.1; opacity: 1; }
+@keyframes ci-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  6% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.ci-handle {
+  position: absolute;
+  background: var(--intro-paper);
+  border: 1px solid var(--intro-ink);
+  animation: ci-pop 3300ms ease both;
+}
+@keyframes ci-pop {
+  0% { opacity: 0; transform: scale(1.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.ci-tag {
+  position: absolute;
+  white-space: nowrap;
+  padding: 2px 5px;
+  font: 500 10px/1.2 var(--font-mono);
+  letter-spacing: .06em;
+  color: var(--intro-ink);
+  animation: ci-rise 3300ms ease both;
+}
+.ci-tag-solid { background: var(--intro-ink); color: var(--intro-paper); padding: 3px 6px; }
+@keyframes ci-rise {
+  0% { opacity: 0; transform: translate3d(0,5px,0); }
+  100% { opacity: 1; transform: translate3d(0,0,0); }
+}
+.ci-note {
+  position: absolute;
+  white-space: nowrap;
+  font: 500 10px/1.2 var(--font-mono);
+  letter-spacing: .08em;
+  opacity: .75;
+  animation: ci-rise 3300ms ease both;
+}
+.ci-note-strong { font-size: 11px; opacity: .95; }
+
+.ci-col {
+  position: absolute;
+  background: color-mix(in srgb, var(--intro-ink) 5%, transparent);
+  border-left: 1px dashed color-mix(in srgb, var(--intro-ink) 22%, transparent);
+  border-right: 1px dashed color-mix(in srgb, var(--intro-ink) 22%, transparent);
+  transform-origin: top center;
+  animation: ci-col 3300ms cubic-bezier(.3,.7,.3,1) both;
+}
+@keyframes ci-col {
+  0% { opacity: 0; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+.ci-dim { position: absolute; }
+.ci-dim-h {
+  background: color-mix(in srgb, var(--intro-ink) 75%, transparent);
+  transform-origin: left center;
+  animation: ci-dim-h 3300ms cubic-bezier(.3,.7,.3,1) both;
+}
+.ci-dim-h::before, .ci-dim-h::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 1px;
+  height: 13px;
+  background: color-mix(in srgb, var(--intro-ink) 75%, transparent);
+}
+.ci-dim-h::before { left: 0; }
+.ci-dim-h::after { right: 0; }
+@keyframes ci-dim-h {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+.ci-dim-v {
+  background: color-mix(in srgb, var(--intro-ink) 75%, transparent);
+  transform-origin: top center;
+  animation: ci-dim-v 3300ms cubic-bezier(.3,.7,.3,1) both;
+}
+.ci-dim-v::before, .ci-dim-v::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  width: 13px;
+  height: 1px;
+  background: color-mix(in srgb, var(--intro-ink) 75%, transparent);
+}
+.ci-dim-v::before { top: 0; }
+.ci-dim-v::after { bottom: 0; }
+@keyframes ci-dim-v {
+  0% { opacity: 0; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+.ci-dim-label {
+  position: absolute;
+  white-space: nowrap;
+  padding: 1px 6px;
+  background: var(--intro-paper);
+  font: 500 11px/1.3 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ci-dim-h .ci-dim-label { left: 50%; top: 0; transform: translate(-50%,-50%); }
+.ci-dim-v .ci-dim-label { top: 50%; left: 0; transform: translate(-50%,-50%) rotate(-90deg); }
+.ci-dim-nav .ci-dim-label { top: 50%; }
+
+.ci-ext {
+  position: absolute;
+  border-top: 1px dotted color-mix(in srgb, var(--intro-ink) 70%, transparent);
+  transform-origin: right center;
+  animation: ci-dim-h 3300ms ease both;
+}
+.ci-ext-r { transform-origin: left center; }
+
+.ci-reg, .ci-reg-ring {
+  fill: none;
+  stroke: var(--intro-ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  animation: ci-reg 3300ms ease both;
+}
+@keyframes ci-reg {
+  0%, 26% { stroke-dashoffset: 1; opacity: 0; }
+  28% { opacity: 1; }
+  36% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.ci-skip { animation: ci-skip 3300ms linear both; }
+@keyframes ci-skip { 0%, 66% { opacity: .75; } 76%, 100% { opacity: 0; } }
+
+/* End of the sheet: everything left fades into the real blueprint background. */
+.ci-sheet { animation: ci-sheet-end 3300ms ease both; }
+@keyframes ci-sheet-end { 0%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+html[data-cm-intro="active"] .ci:not([hidden]) {
+  animation: cm-intro-end 1ms linear 3300ms both;
+}
+
+@media (max-width: 767px) {
+  .ci-sheet-meta { top: 16px; left: 16px; right: 16px; font-size: 9px; }
+  .ci-tag { font-size: 9px; }
+  .ci-note-strong { font-size: 10px; }
+  .ci-dim-label { font-size: 10px; }
+}

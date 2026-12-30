@@ -138,7 +138,7 @@ export default function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
           scrolled || mobileOpen
-            ? "border-b border-line bg-paper/85 backdrop-blur-md"
+            ? "border-b border-line bg-paper/95"
             : "border-b border-transparent bg-transparent",
         )}
       >

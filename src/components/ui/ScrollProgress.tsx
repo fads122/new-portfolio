@@ -10,25 +10,35 @@ export default function ScrollProgress() {
     const bar = barRef.current;
     if (!bar) return;
     let raf = 0;
+    let max = 1;
 
+    const measure = () => {
+      max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
     const update = () => {
       raf = 0;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / max));
       bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
     };
     const schedule = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
     };
+    const onResize = () => {
+      measure();
+      schedule();
+    };
 
+    measure();
     update();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", onResize);
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
     return () => {
       window.cancelAnimationFrame(raf);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", onResize);
+      ro.disconnect();
     };
   }, []);
 

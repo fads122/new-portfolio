@@ -87,7 +87,7 @@ export default function Process() {
               const Icon = ICONS[stage.glyph];
               return (
                 <Reveal key={stage.number} delay={idx * 0.06} className="h-full">
-                  <li className="group relative flex h-full gap-4 rounded-2xl border border-line bg-surface/85 p-5 backdrop-blur-sm transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-line-strong sm:flex-col sm:gap-0">
+                  <li className="group relative flex h-full gap-4 rounded-2xl border border-line bg-surface p-5 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-line-strong sm:flex-col sm:gap-0">
                     <div className="flex shrink-0 items-center justify-between sm:w-full">
                       <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-paper text-accent transition-colors duration-200 group-hover:border-accent/40 group-hover:bg-accent-soft">
                         <Icon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />

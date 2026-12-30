@@ -18,7 +18,7 @@ const LINES: Line[] = [
   { kind: "out", text: "2025  BS Information Technology · DWCL" },
 ];
 
-/** Small terminal window that types out a profile summary, then loops. */
+/** Small terminal window that types out a profile summary once. */
 export default function TerminalCard() {
   const [shown, setShown] = useState<Line[]>([]);
   const [typing, setTyping] = useState("");
@@ -42,9 +42,7 @@ export default function TerminalCard() {
       });
 
     const run = async () => {
-      while (!cancelled) {
-        setShown([]);
-        setDone(false);
+      {
         await wait(500);
         for (const line of LINES) {
           if (cancelled) return;
@@ -63,7 +61,6 @@ export default function TerminalCard() {
           await wait(line.kind === "cmd" ? 80 : 260);
         }
         setDone(true);
-        await wait(7000);
       }
     };
 
@@ -87,7 +84,7 @@ export default function TerminalCard() {
   return (
     <div
       ref={ref}
-      className="overflow-hidden rounded-2xl border border-line bg-surface/85 text-left shadow-[0_20px_50px_-20px_rgba(15,23,42,0.25)] backdrop-blur-md dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)]"
+      className="overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-[0_20px_50px_-20px_rgba(15,23,42,0.25)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)]"
     >
       <div className="flex items-center justify-between border-b border-line bg-subtle/70 px-4 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">

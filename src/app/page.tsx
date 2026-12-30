@@ -9,14 +9,16 @@ import Experience from "@/components/sections/Experience";
 import Contact from "@/components/sections/Contact";
 import TechMarquee from "@/components/sections/TechMarquee";
 import Highlights from "@/components/sections/Highlights";
-import SiteBackground from "@/components/ui/SiteBackground";
+import BlueprintBackground from "@/components/ui/BlueprintBackground";
+import Intro from "@/components/ui/Intro";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import BackToTop from "@/components/ui/BackToTop";
 
 export default function Home() {
   return (
     <div className="relative isolate min-h-screen text-ink">
-      <SiteBackground />
+      <Intro />
+      <BlueprintBackground />
       <ScrollProgress />
       <Navbar />
       <main id="main-content">

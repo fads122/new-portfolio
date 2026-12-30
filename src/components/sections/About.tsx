@@ -17,7 +17,7 @@ export default function About() {
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Portrait & Facts */}
           <Reveal className="lg:col-span-5">
-            <div className="group overflow-hidden rounded-2xl border border-line bg-surface/85 p-3 backdrop-blur-sm transition-colors hover:border-line-strong">
+            <div className="group overflow-hidden rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-line-strong">
               {profile.portrait && (
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-subtle">
                   <Image
@@ -41,7 +41,7 @@ export default function About() {
               {profile.about.facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface/85 px-4 py-3 backdrop-blur-sm transition-colors hover:border-line-strong"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-line-strong"
                 >
                   <dt className="font-mono text-[11px] tracking-wider text-faint uppercase">
                     {fact.label}
@@ -87,7 +87,7 @@ export default function About() {
                   {profile.about.principles.map((principle, idx) => (
                     <div
                       key={principle.title}
-                      className="rounded-xl border border-line bg-surface/85 p-4 backdrop-blur-sm transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong"
+                      className="rounded-xl border border-line bg-surface p-4 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong"
                     >
                       <span className="font-mono text-xs font-medium text-accent">
                         0{idx + 1}

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Clock } from "lucide-react";
 
-/** Live local time in the Philippines (UTC+8). */
+/** Live local time in the Philippines (UTC+8). Updates a text node directly, no React re-renders. */
 export default function LocalClock({ className }: { className?: string }) {
-  const [time, setTime] = useState<string | null>(null);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-PH", {
@@ -15,20 +15,32 @@ export default function LocalClock({ className }: { className?: string }) {
       second: "2-digit",
       hour12: true,
     });
-    const update = () => setTime(fmt.format(new Date()));
-    const first = window.setTimeout(update, 0);
-    const id = window.setInterval(update, 1000);
-    return () => {
-      window.clearTimeout(first);
+    const update = () => {
+      if (ref.current) ref.current.textContent = fmt.format(new Date()) + " PHT";
+    };
+    update();
+    let id = 0;
+    const start = () => {
       window.clearInterval(id);
+      if (!document.hidden) id = window.setInterval(update, 1000);
+    };
+    const onVisibility = () => {
+      update();
+      start();
+    };
+    start();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   return (
     <span className={className}>
       <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-      <span className="tabular-nums" suppressHydrationWarning>
-        {time ?? "--:--:--"} PHT
+      <span ref={ref} className="tabular-nums" suppressHydrationWarning>
+        --:--:-- PHT
       </span>
     </span>
   );

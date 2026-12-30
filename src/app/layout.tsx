@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./blueprint-background.css";
+import "./site-intro.css";
+import "./combined-intro.css";
+import { introInitScript } from "@/components/ui/intro-script";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { profile } from "@/data/portfolio";
 
@@ -135,6 +139,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introInitScript }} />
       </head>
       <body>
         <SmoothScroll />

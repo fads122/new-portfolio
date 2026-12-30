@@ -27,7 +27,7 @@ export default function Expertise() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {skills.map((category, idx) => (
             <Reveal key={category.code} delay={idx * 0.06}>
-              <SpotlightCard tilt={3} className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface/85 p-6 backdrop-blur-sm transition-colors hover:border-line-strong">
+              <SpotlightCard tilt={3} className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft font-mono text-xs font-semibold text-accent">

@@ -1,0 +1,242 @@
+/* Live Page Blueprint background. No runtime blur or filters. */
+.bp-projection {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.bp-projection path,
+.bp-projection rect {
+  fill: none;
+  stroke: var(--bp-ink);
+  stroke-width: 1;
+  opacity: .38;
+}
+.bp-projection .bp-back {
+  fill: color-mix(in srgb, var(--bp-ink) 5%, transparent);
+}
+.bp-projection {
+  opacity: .85;
+}
+.bp-vertical {
+  border-left: 1px solid color-mix(in srgb, var(--bp-ink) 45%, transparent);
+}
+.bp-vertical::before,
+.bp-vertical::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  width: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--bp-ink) 50%, transparent);
+}
+.bp-vertical::before { top: 0;
+}
+.bp-vertical::after { bottom: 0;
+}
+.bp-vertical span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%,-50%) rotate(-90deg);
+  white-space: nowrap;
+  background: var(--bp-paper);
+  padding: 2px 7px;
+  font: 11px/1.2 var(--font-mono);
+  opacity: .8;
+}
+@media (max-width:767px) {
+  .bp-vertical { display:none;
+  }
+  .bp-section-label {
+    left: auto !important;
+    right: 12px;
+  }
+}
+.bp {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  contain: none;
+  isolation: isolate;
+}
+.bp {
+  --bp-paper: #f3f7fb;
+  --bp-ink: #1763a5;
+  background: var(--bp-paper);
+  color: var(--bp-ink);
+}
+.dark .bp {
+  --bp-paper: #0b1828;
+  --bp-ink: #78bce9;
+}
+.bp-document {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.bp-document > * { position: absolute; box-sizing: border-box;
+}
+.bp-section {
+  border-top: 1px solid color-mix(in srgb, var(--bp-ink) 34%, transparent);
+}
+.bp-section-label {
+  font: 11px/1 var(--font-mono);
+  opacity: .65;
+  white-space: nowrap;
+}
+.bp-box {
+  border: 1px dashed color-mix(in srgb, var(--bp-ink) 43%, transparent);
+  background: color-mix(in srgb, var(--bp-ink) 3%, transparent);
+}
+.bp-heading {
+  border: 1px solid color-mix(in srgb, var(--bp-ink) 43%, transparent);
+}
+.bp-image {
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), color-mix(in srgb, var(--bp-ink) 25%, transparent) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left, transparent calc(50% - .5px), color-mix(in srgb, var(--bp-ink) 25%, transparent) 50%, transparent calc(50% + .5px));
+}
+.bp-label {
+  position: absolute;
+  white-space: nowrap;
+  padding: 3px 5px;
+  background: var(--bp-paper);
+  font: 10px/1 var(--font-mono);
+  opacity: .78;
+}
+.bp-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--bp-paper);
+  border: 1px solid color-mix(in srgb, var(--bp-ink) 65%, transparent);
+}
+.bp-tl { left: -4px; top: -4px;
+}
+.bp-tr { right: -4px; top: -4px;
+}
+.bp-bl { left: -4px; bottom: -4px;
+}
+.bp-br { right: -4px; bottom: -4px;
+}
+.bp-extension {
+  border-top: 1px dotted color-mix(in srgb, var(--bp-ink) 43%, transparent);
+}
+.bp-guide {
+  border-left: 1px dashed color-mix(in srgb, var(--bp-ink) 36%, transparent);
+}
+.bp-dimension {
+  border-top: 1px solid color-mix(in srgb, var(--bp-ink) 42%, transparent);
+  text-align: center;
+}
+.bp-dimension::before,
+.bp-dimension::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  height: 12px;
+  border-left: 1px solid color-mix(in srgb, var(--bp-ink) 50%, transparent);
+}
+.bp-dimension::before { left: 0;
+}
+.bp-dimension::after { right: 0;
+}
+.bp-dimension span {
+  display: inline-block;
+  transform: translateY(-50%);
+  padding: 1px 7px;
+  background: var(--bp-paper);
+  font: 11px/1.2 var(--font-mono);
+  opacity: .8;
+}
+.bp-ruler {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background:
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--bp-ink) 35%, transparent) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--bp-ink) 18%, transparent) 0 1px, transparent 1px 12px);
+  opacity: .7;
+}
+.bp-ruler-left { left: 0;
+}
+.bp-ruler-right { right: 0;
+}
+.bp-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 3px;
+  background: #dc7650;
+}
+.bp-draft {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--bp-ink) 34%, transparent);
+  border-radius: 2px;
+}
+.bp-draft-a {
+  width: 210px;
+  height: 300px;
+  right: -90px;
+  top: 18%;
+  transform: rotate(8deg);
+  animation: bp-draft 8s ease-in-out infinite alternate;
+  background: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--bp-ink) 9%, transparent) 27px 28px);
+}
+.bp-draft-b {
+  width: 200px;
+  height: 260px;
+  left: -100px;
+  bottom: 10%;
+  animation: bp-draft 10s ease-in-out infinite alternate-reverse;
+  background: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--bp-ink) 9%, transparent) 27px 28px);
+}
+@keyframes bp-draft {
+  from { transform: translate3d(0, 0, 0) rotate(-6deg); opacity: .55; }
+  to { transform: translate3d(0, -28px, 0) rotate(3deg); opacity: 1; }
+}
+@media (max-width: 767px) {
+  .bp-ruler { width: 7px;
+  }
+  .bp-draft { display: none;
+  }
+}
+.bp[data-paused="true"],
+.bp[data-paused="true"] * {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp,
+  .bp *,
+  .bp *::before,
+  .bp *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.bp-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.bp-marker { z-index: 1;
+}
+@media (max-width: 767px) {
+  .bp-draft-a {
+    display: block;
+    width: 150px;
+    height: 180px;
+    right: -110px;
+    top: 58%;
+    opacity: .5;
+  }
+}

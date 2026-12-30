@@ -73,7 +73,7 @@ export default function Hero() {
         <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
           <div
             data-hero-badge
-            className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-sm"
+            className="mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
           >
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
@@ -121,7 +121,7 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/80 px-6 py-3 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:bg-subtle"
+              className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-subtle"
             >
               <span>Get in touch</span>
             </a>
@@ -133,7 +133,7 @@ export default function Hero() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-line bg-surface/80 px-3.5 py-2.5 font-mono text-xs text-muted backdrop-blur-sm transition-colors hover:border-line-strong hover:text-ink"
+                  className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3.5 py-2.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
                 >
                   <span>{social.label}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export default function Hero() {
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-line bg-surface/80 px-4 py-3 text-left backdrop-blur-sm">
+            <div className="rounded-2xl border border-line bg-surface px-4 py-3 text-left">
               <p className="font-mono text-[10px] tracking-widest text-faint uppercase">Now building</p>
               <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-ink sm:text-sm">
                 <span className="relative flex h-1.5 w-1.5 shrink-0">
@@ -159,7 +159,7 @@ export default function Hero() {
                 <span>Digital Notarization</span>
               </p>
             </div>
-            <div className="rounded-2xl border border-line bg-surface/80 px-4 py-3 text-left backdrop-blur-sm">
+            <div className="rounded-2xl border border-line bg-surface px-4 py-3 text-left">
               <p className="font-mono text-[10px] tracking-widest text-faint uppercase">Local time</p>
               <LocalClock className="mt-1 flex items-center gap-1.5 font-mono text-xs font-medium text-ink sm:text-sm" />
             </div>
@@ -181,7 +181,7 @@ export default function Hero() {
               {profile.hero.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/80 px-2.5 py-1 text-xs font-medium text-ink backdrop-blur-sm"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink"
                 >
                   <TechIcon name={tech} size={13} />
                   <span>{tech}</span>
